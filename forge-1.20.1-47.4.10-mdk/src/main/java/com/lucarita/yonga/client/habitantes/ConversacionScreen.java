@@ -218,6 +218,11 @@ public class ConversacionScreen extends Screen {
         g.fill(x - 6, arriba - 6, x + w + 6, this.height - 4, 0xC0101014);
         g.renderOutline(x - 6, arriba - 6, w + 12, this.height - 4 - (arriba - 6), 0x60E8C87A);
         g.drawString(this.font, this.title, x, arriba, 0xFFE8C87A);
+        // Lo que sois (para que se sepa por qué sale "Romper" en vez de "Declararte")
+        if (this.relacion > 0) {
+            Component lazo = Component.translatable(this.relacion == 2 ? "yonga.jugadores.estado.casados" : "yonga.jugadores.estado.novios");
+            g.drawString(this.font, lazo, x + this.font.width(this.title) + 8, arriba, 0xFFFF88CC);
+        }
         g.fill(x, arriba + 11, x + w, arriba + 12, 0x40E8C87A);
         // Fondo de la columna de botones
         int colX = x + w + HUECO;

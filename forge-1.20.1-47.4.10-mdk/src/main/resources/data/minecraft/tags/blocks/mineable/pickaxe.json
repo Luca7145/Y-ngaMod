@@ -114,6 +114,17 @@
     "yonga:lampara_pie",
     "yonga:nevera",
     "yonga:planta_maceta",
-    "yonga:ordenador"
+    "yonga:ordenador",
+    "yonga:nucleo_arenisca",
+    {
+      "id": "yonga:horno_brasas",
+      "required": false
+    },
+    "yonga:bloque_lucarita",
+    {
+      "id": "yonga:exhibidor",
+      "required": false
+    },
+    "yonga:torreta"
   ]
 }

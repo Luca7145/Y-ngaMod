@@ -21,6 +21,10 @@ public class ModBlocks {
                     .strength(25.0f, 6.0f) // El primer número es la dureza (tiempo de picado), el segundo es la resistencia a explosiones
                     .lightLevel(estado -> 6), UniformInt.of(3, 7)));
 
+    // Bloque de lucarita (9 lucaritas): para guardarla, de base del faro y para el altar del Anverso
+    public static final RegistryObject<Block> BLOQUE_LUCARITA = BLOCKS.register("bloque_lucarita",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.DIAMOND_BLOCK).lightLevel(estado -> 4)));
+
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);
     }

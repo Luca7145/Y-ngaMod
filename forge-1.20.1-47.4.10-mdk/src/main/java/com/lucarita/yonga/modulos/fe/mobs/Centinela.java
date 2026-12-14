@@ -35,7 +35,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Centinela de piedra: ser luminoso SUPERIOR (ataca a todos los que no lleguen a Prelado, ver MobFe).
+ * Centinela de arenisca: ser luminoso SUPERIOR (ataca a todos los que no lleguen a Prelado, ver MobFe).
  * Un gólem de arenisca con una calabaza tallada por cabeza. Duerme como estatua en el desierto
  * (EstatuaCentinela) y despierta cuando alguien se acerca.
  *

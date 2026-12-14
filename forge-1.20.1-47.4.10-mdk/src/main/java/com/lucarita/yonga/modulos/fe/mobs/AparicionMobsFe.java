@@ -54,6 +54,8 @@ public final class AparicionMobsFe implements BiomeModifier {
     private static final int PESO_MADRES = 1;
     // Gnomos: un poco en cualquier sitio con vegetación (biomas frondosos y llanuras), solos o en pareja
     private static final int PESO_GNOMOS = 3;
+    // Muerdeolas: en el agua de ríos y pantanos (y de los biomas frondosos), en bancos de 2 a 4
+    private static final int PESO_MUERDEOLAS = 6;
     // Gárgolas (de noche, como los monstruos): sobre todo en montañas, y algo en llanuras, bosques y taigas (pueblos)
     private static final int PESO_GARGOLAS_MONTANA = 20, PESO_GARGOLAS_PUEBLOS = 5;
 
@@ -109,6 +111,10 @@ public final class AparicionMobsFe implements BiomeModifier {
                     new MobSpawnSettings.SpawnerData(ModuloFe.HADA_OSCURA.get(), PESO_HADAS, GRUPO_MIN, GRUPO_MAX));
             apariciones.addSpawn(MobCategory.AMBIENT,
                     new MobSpawnSettings.SpawnerData(ModuloFe.DUENDE.get(), PESO_DUENDES, 1, 2));
+        }
+        if (bioma.is(net.minecraft.tags.BiomeTags.IS_RIVER) || bioma.is(FRONDOSOS)) {
+            constructor.getMobSpawnSettings().addSpawn(MobCategory.WATER_AMBIENT,
+                    new MobSpawnSettings.SpawnerData(ModuloFe.MUERDEOLAS.get(), PESO_MUERDEOLAS, 2, 4));
         }
         if (bioma.is(FRONDOSOS) || bioma.is(LLANURAS)) {
             constructor.getMobSpawnSettings().addSpawn(MobCategory.AMBIENT,

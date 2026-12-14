@@ -9,7 +9,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 /** Canal de red del módulo de habitantes. Si cambias el formato de un paquete, sube VERSION. */
 public final class HabitantesRed {
 
-    private static final String VERSION = "13";
+    private static final String VERSION = "14";
 
     public static final SimpleChannel CANAL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(YongaMain.MOD_ID, "habitantes"),
@@ -125,6 +125,16 @@ public final class HabitantesRed {
                 .encoder(CronicaPacket::codificar)
                 .decoder(CronicaPacket::decodificar)
                 .consumerMainThread(CronicaPacket::manejar)
+                .add();
+        CANAL.messageBuilder(InteraccionJugadorPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(InteraccionJugadorPacket::codificar)
+                .decoder(InteraccionJugadorPacket::decodificar)
+                .consumerMainThread(InteraccionJugadorPacket::manejar)
+                .add();
+        CANAL.messageBuilder(MenuJugadorPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(MenuJugadorPacket::codificar)
+                .decoder(MenuJugadorPacket::decodificar)
+                .consumerMainThread(MenuJugadorPacket::manejar)
                 .add();
     }
 }

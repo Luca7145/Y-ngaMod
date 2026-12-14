@@ -36,7 +36,10 @@ public class EditorScreen extends Screen {
             "tazón", "rizado", "despeinado"};
     private static final String[] PELOS = {"negro", "castaño oscuro", "castaño", "castaño claro", "rubio", "pelirrojo",
             "gris", "blanco"};
-    private static final String[] CARAS = {"normal", "rubor / cicatriz", "pecas", "lunar", "sonrisa", "mofletes"};
+    private static final String[] CARAS_H = {"normal", "cicatriz", "pecas", "lunar", "sonrisa", "mofletes", "sin boca",
+            "risa", "ceño", "sorprendido", "pícaro", "colmillo", "contento", "lengua", "ojos grandes", "triste"};
+    private static final String[] CARAS_M = {"normal", "rubor", "pecas", "lunar", "sonrisa", "mofletes", "sorprendida",
+            "feliz", "guiño y lengua", "ojos brillantes", "seria", "colmillo", "tímida", "serena", "pecas y sorpresa", "carmín"};
     private static final String[] BARBAS = {"ninguna", "de tres días", "completa", "bigote", "perilla", "larga"};
     private static final String[] CAIDAS = {"recto", "algo caído", "caído", "muy caído"};
     private static final String[] RASGOS = {"amable", "gruñón", "tímido", "charlatán", "desconfiado", "alegre",
@@ -108,7 +111,8 @@ public class EditorScreen extends Screen {
                         i -> com.lucarita.yonga.modulos.habitantes.Catalogo.ROPA[ep][sx][i]);
                 ciclo(x1(), fila(6), "Complemento", "complemento", Habitante.COMPLEMENTOS,
                         i -> com.lucarita.yonga.modulos.habitantes.Catalogo.COMPLEMENTO[ep][sx][i]);
-                ciclo(x2(), fila(0), "Cara", "cara", CARAS.length, i -> CARAS[i]);
+                String[] caras = mujer ? CARAS_M : CARAS_H;
+                ciclo(x2(), fila(0), "Cara", "cara", caras.length, i -> caras[i]);
                 ciclo(x2(), fila(1), "Barba", "barba", Habitante.BARBAS,
                         i -> com.lucarita.yonga.modulos.habitantes.Catalogo.BARBA[ep][i] + (mujer ? " (no se ve)" : ""));
                 ciclo(x2(), fila(2), "Pecho", "pecho", Habitante.PECHOS, i -> (i + 1) + " de 8" + (mujer ? "" : " (no se ve)"));

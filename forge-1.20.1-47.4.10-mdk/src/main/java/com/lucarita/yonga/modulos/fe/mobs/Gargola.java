@@ -312,9 +312,38 @@ public class Gargola extends Monster implements MobFe {
 
     /** Hay sitio para colgarse en p si el bloque de encima es sólido por debajo y hay aire para el cuerpo. */
     private boolean puedeColgarse(BlockPos p) {
+        return sitioParaColgarse(this.level(), p);
+    }
+
+    public static boolean sitioParaColgarse(net.minecraft.world.level.Level nivel, BlockPos p) {
         BlockPos arriba = p.above();
-        return this.level().getBlockState(arriba).isFaceSturdy(this.level(), arriba, Direction.DOWN)
-                && this.level().getBlockState(p).isAir() && this.level().getBlockState(p.below()).isAir();
+        return nivel.getBlockState(arriba).isFaceSturdy(nivel, arriba, Direction.DOWN)
+                && nivel.getBlockState(p).isAir() && nivel.getBlockState(p.below()).isAir();
+    }
+
+    /** La deja ya colgada boca abajo de ese saliente (para las que aparecen en los tejados de las aldeas). */
+    public void colgarDe(BlockPos p) {
+        this.saliente = p;
+        ponerseAVolar(true);
+        this.setPos(p.getX() + 0.5, p.getY() + 1.0 - this.getBbHeight(), p.getZ() + 0.5);
+        this.setDeltaMovement(Vec3.ZERO);
+        this.entityData.set(COLGADA, true);
+    }
+
+    /** Si le pegan mientras lleva a alguien, lo suelta (¡a caer!) y vuelve enseguida a rodearlo para cogerlo otra vez. */
+    @Override
+    public boolean hurt(DamageSource fuente, float cantidad) {
+        boolean herida = super.hurt(fuente, cantidad);
+        if (herida && !this.level().isClientSide && this.isAlive() && accion() == LLEVAR && fuente.getEntity() instanceof LivingEntity) {
+            Entity presa = this.getFirstPassenger();
+            empezar(RODEAR);                         // primero, para que el evento de desmontar no lo impida
+            duracionRodeo = 20 + this.random.nextInt(30);
+            this.ejectPassengers();
+            if (presa instanceof LivingEntity viva && this.getTarget() == null) this.setTarget(viva);
+            this.setDeltaMovement(this.getDeltaMovement().add(0, 0.4, 0));
+            this.playSound(ModuloFe.SONIDO_GARGOLA_CHILLIDO.get(), 2.0f, 0.7f);
+        }
+        return herida;
     }
 
     private void volarHacia(Vec3 punto, double velocidadMax, double aceleracion) {
@@ -373,6 +402,13 @@ public class Gargola extends Monster implements MobFe {
     @Override
     public boolean canRiderInteract() {
         return true;
+    }
+
+    /** Los gólems de hierro dejan en paz a las gárgolas (y ellas a los aldeanos: solo van a por jugadores). */
+    public static void alElegirObjetivo(net.minecraftforge.event.entity.living.LivingChangeTargetEvent evento) {
+        if (evento.getEntity() instanceof net.minecraft.world.entity.animal.IronGolem && evento.getNewTarget() instanceof Gargola) {
+            evento.setCanceled(true);
+        }
     }
 
     /** No se puede bajar mientras sube (ni con mayús). Solo en el servidor. Se registra en ModuloFe. */

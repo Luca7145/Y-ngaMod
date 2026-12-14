@@ -24,7 +24,7 @@ import java.util.Set;
  * El ritual del Pez del viento. Como el del Wither, se hace con bloques y se completa con el último:
  *
  *        V . V        V = vara del End (de pie) en las cuatro esquinas, sobre el cuarzo
- *        . C .        C = un CONDUCTO en el centro (el corazón del mar): al ponerlo, empieza el ritual
+ *        . C .        C = un PARARRAYOS en el centro (llama al cielo): al ponerlo, empieza el ritual
  *        V . V
  *    sobre una plataforma de 3x3 bloques de cuarzo (cualquiera: normal, cincelado, pilar, liso o ladrillos).
  *
@@ -46,7 +46,7 @@ public final class RitualPez {
 
     /** Se registra en ModuloFe (bus de Forge). */
     public static void alColocar(BlockEvent.EntityPlaceEvent evento) {
-        if (!evento.getPlacedBlock().is(Blocks.CONDUIT) || !(evento.getLevel() instanceof ServerLevel nivel)
+        if (!evento.getPlacedBlock().is(Blocks.LIGHTNING_ROD) || !(evento.getLevel() instanceof ServerLevel nivel)
                 || !(evento.getEntity() instanceof Player jugador)) {
             return;
         }
@@ -69,8 +69,8 @@ public final class RitualPez {
                 nivel.removeBlock(centro.offset(dx, -1, dz), false);
             }
         }
-        nivel.playSound(null, centro, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 4.0f, 0.6f);
-        nivel.playSound(null, centro, SoundEvents.CONDUIT_ACTIVATE, SoundSource.BLOCKS, 4.0f, 0.8f);
+        nivel.playSound(null, centro, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.BLOCKS, 4.0f, 1.2f);
+        nivel.playSound(null, centro, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 4.0f, 0.8f);
         nivel.sendParticles(ParticleTypes.END_ROD, centro.getX() + 0.5, centro.getY() + 0.5, centro.getZ() + 0.5, 60, 1.0, 0.5, 1.0, 0.2);
 
         PezDelViento pez = ModuloFe.PEZ_DEL_VIENTO.get().create(nivel);
@@ -83,7 +83,7 @@ public final class RitualPez {
         nivel.addFreshEntity(pez);
     }
 
-    /** ¿Está el conducto en el centro de la plataforma de cuarzo, con las cuatro varas del End en las esquinas? */
+    /** ¿Está el pararrayos en el centro de la plataforma de cuarzo, con las cuatro varas del End en las esquinas? */
     private static boolean altarCompleto(Level nivel, BlockPos centro) {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {

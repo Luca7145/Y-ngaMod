@@ -32,6 +32,10 @@ public class ModItems {
     public static final RegistryObject<Item> ICONO = ITEMS.register("icono_yonga",
             () -> new Item(new Item.Properties()));
 
+    // Pepita de lucarita (la sueltan los enanos; 9 = un lingote)
+    public static final RegistryObject<Item> PEPITA_LUCARITA = ITEMS.register("pepita_lucarita",
+            () -> new Item(new Item.Properties()));
+
     // El lingote de lucarita también es combustible: dura lo que 8 cubos de lava (funde 800 objetos)
     public static final int COMBUSTIBLE_LUCARITA = 8 * 20000;   // en ticks (un cubo de lava = 20000)
 
@@ -50,6 +54,13 @@ public class ModItems {
     // El ítem que representa al bloque en tu inventario
     public static final RegistryObject<Item> LUCARITA_ORE_ITEM = ITEMS.register("lucarita_ore",
             () -> new BlockItem(ModBlocks.LUCARITA_ORE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> BLOQUE_LUCARITA_ITEM = ITEMS.register("bloque_lucarita",
+            () -> new BlockItem(ModBlocks.BLOQUE_LUCARITA.get(), new Item.Properties()) {
+                @Override
+                public int getBurnTime(ItemStack objeto, @Nullable RecipeType<?> tipoReceta) {
+                    return COMBUSTIBLE_LUCARITA * 9;   // como 9 lucaritas
+                }
+            });
 
     // ---------- DISCOS DE MÚSICA ----------
     // Suenan en el tocadiscos y en el radiocasete; los sueltan los creepers que mata un esqueleto y salen en cofres

@@ -1,0 +1,34 @@
+{
+  "conditions": [
+    {
+      "type": "yonga:modulo_activo",
+      "modulo": "criaturas"
+    },
+    {
+      "type": "yonga:modulo_activo",
+      "modulo": "roles"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " F ",
+    "FEF",
+    "CFC"
+  ],
+  "key": {
+    "F": {
+      "item": "yonga:fragmento_mascara"
+    },
+    "E": {
+      "item": "minecraft:spyglass"
+    },
+    "C": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "item": "yonga:mascara_rastreadora",
+    "count": 1
+  }
+}

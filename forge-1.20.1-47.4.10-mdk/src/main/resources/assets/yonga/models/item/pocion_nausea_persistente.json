@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "yonga:item/vacio",
+    "layer1": "yonga:item/pocion_nausea_persistente"
+  }
+}

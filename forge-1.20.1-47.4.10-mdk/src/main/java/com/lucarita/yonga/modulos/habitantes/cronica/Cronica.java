@@ -1,6 +1,7 @@
 package com.lucarita.yonga.modulos.habitantes.cronica;
 
 import com.lucarita.yonga.modulos.habitantes.Gustos;
+import com.lucarita.yonga.modulos.habitantes.Epoca;
 import com.lucarita.yonga.modulos.habitantes.Habitante;
 import com.lucarita.yonga.modulos.habitantes.aldea.Aldeas;
 import com.lucarita.yonga.modulos.habitantes.familia.Amor;
@@ -72,7 +73,8 @@ public final class Cronica {
         }
         linea(l, "Vecinos: " + vecinos.size() + " (" + porEtapa[3] + " adultos, " + porEtapa[2] + " jóvenes, "
                 + porEtapa[1] + " niños, " + porEtapa[0] + " bebés)");
-        linea(l, "Alcalde: " + (lider == null ? "nadie" : lider.nombre()) + " · Guardias: " + guardias + " · Sin oficio: " + parados);
+        String cargo = lider == null ? "Líder" : Epoca.sinArticulo(lider.epoca().lider(lider.esMujer()));
+        linea(l, Character.toUpperCase(cargo.charAt(0)) + cargo.substring(1) + ": " + (lider == null ? "nadie" : lider.nombre()) + " · Guardias: " + guardias + " · Sin oficio: " + parados);
         Encargos.Datos taberna = Encargos.de(nivel).taberna(campana);
         Habitante tabernero = Taberna.tabernero(nivel, campana);
         int abiertos = 0;
@@ -174,8 +176,8 @@ public final class Cronica {
     }
 
     private static Component papel(Habitante h) {
-        if (h.esLider()) return Component.literal("alcalde");
-        if (h.esGuardia()) return Component.literal("guardia");
+        if (h.esLider()) return Component.literal(Epoca.sinArticulo(h.epoca().lider(h.esMujer())));
+        if (h.esGuardia()) return Component.literal(Epoca.sinArticulo(h.epoca().guardia(h.esMujer())));
         if (h.etapa() < 2) return Component.literal("sin oficio (aún)");
         if (h.sinOficio()) return Component.literal(h.esHolgazan() ? "holgazán" : "busca trabajo");
         return Component.empty().append(h.nombreOficio()).append(" (nivel " + h.nivel() + ")");

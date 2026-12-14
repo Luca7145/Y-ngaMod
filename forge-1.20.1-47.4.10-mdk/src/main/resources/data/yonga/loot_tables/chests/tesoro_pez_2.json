@@ -1,0 +1,357 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:apple",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:baked_potato",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_cod",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pumpkin_pie",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:feather",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:snowball",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:packed_ice",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:phantom_membrane",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spectral_arrow",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:amethyst_shard",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "enchantments": [
+                "minecraft:bane_of_arthropods",
+                "minecraft:smite",
+                "minecraft:knockback",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:blast_protection",
+                "minecraft:feather_falling",
+                "minecraft:respiration",
+                "minecraft:aqua_affinity",
+                "minecraft:punch",
+                "minecraft:lure",
+                "minecraft:luck_of_the_sea",
+                "minecraft:impaling",
+                "minecraft:binding_curse",
+                "minecraft:vanishing_curse",
+                "minecraft:protection",
+                "minecraft:sharpness",
+                "minecraft:power",
+                "minecraft:efficiency",
+                "minecraft:unbreaking",
+                "minecraft:thorns",
+                "minecraft:depth_strider",
+                "minecraft:fire_aspect",
+                "minecraft:flame",
+                "minecraft:quick_charge",
+                "minecraft:piercing",
+                "minecraft:multishot",
+                "minecraft:loyalty",
+                "minecraft:riptide"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "minecraft:music_discs",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "yonga:pepita_lucarita",
+          "weight": 7,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_sword",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.3,
+                "max": 0.7
+              }
+            },
+            {
+              "function": "minecraft:enchant_with_levels",
+              "levels": {
+                "type": "minecraft:uniform",
+                "min": 5,
+                "max": 15
+              },
+              "treasure": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cronica",
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas del Viento, I\",author:\"Cronista del Llano\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DEL VIENTO\\\\n\\\\nVolumen primero:\\\\nLa pastora del llano\"}','{\"text\": \"Esta es la historia de Ileana de los Altos, tal como me la contó ella misma, ya vieja, junto al fuego. Yo solo la pongo por escrito para que no se la lleve el viento.\"}','{\"text\": \"Ileana guardaba cabras en el Llano de las Cumbres, una meseta tan rasa que desde ella se veía la curva del mundo. No crecía allí ni un árbol: solo hierba corta y piedras.\"}','{\"text\": \"Cada primavera, el Pez del Viento bajaba a aquel llano. Ileana lo vio por primera vez con siete años: un cachalote blanco, con alas de pluma y un halo de oro, nadando por el aire.\"}','{\"text\": \"Su abuelo le explicó por qué venía allí y no a otro sitio: «Es muy grande, niña. En los valles se le enredan las alas en los riscos, y en el bosque le arañan la tripa los árboles. Aquí nada le estorba».\"}','{\"text\": \"—¿Y nunca baja dentro de las casas? —preguntó ella.\\\\nEl abuelo se rio tanto que se le cayó la pipa.\\\\n—El Pez no entra donde hay techo. Necesita el cielo entero encima.\"}','{\"text\": \"Aquel verano pasó por el llano un mercader de piel tiznada que venía del mundo de fuego que hay debajo del nuestro. Al ver al Pez lloró como un niño: allá abajo el cielo es de piedra, y nunca lo habían visto.\"}','{\"text\": \"Tampoco lo vieron jamás los que viven más allá del vacío, en la tierra del Fin. Allí no hay cielo por el que nadar. Ileana creció pensando que el Pez era un regalo solo para su mundo.\"}','{\"text\": \"Luego llegó la guerra. Los regentes juraron lealtad al Anverso de Dios y el cielo se rasgó como una tela vieja. Esa primavera el Pez no bajó al llano: pasó muy alto, bramando, sin mirar a nadie.\"}','{\"text\": \"Ileana lo estuvo esperando muchas noches. No volvió. Fue entonces cuando juró que algún día lo haría bajar ella misma.\\\\n\\\\n(Continúa en el volumen segundo).\"}']}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas del Viento, II\",author:\"Cronista del Llano\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DEL VIENTO\\\\n\\\\nVolumen segundo:\\\\nEl cantero\"}','{\"text\": \"Bertrán el cantero conoció a Ileana cuando ella tenía veinte años y él cuarenta. Fue ella quien lo buscó: le habían dicho que nadie en las montañas entendía la piedra como él.\"}','{\"text\": \"—Quiero levantarle un altar al Pez —le dijo—. Uno como los de antes.\\\\nBertrán conocía los altares de antes. Quedaban pocos, y todos rotos, pero había tocado sus losas: eran blancas, lechosas, de veta fina.\"}','{\"text\": \"—Esa piedra no es de aquí —le explicó—. Crece en cristales entre la roca roja del mundo de fuego. Para conseguirla hay que bajar.\\\\nIleana no dudó ni un momento.\\\\n—Pues bajaremos.\"}','{\"text\": \"Bertrán pasó tres semanas allá abajo, arrancando cristales con el pico mientras el calor le quemaba las cejas. Volvió con los sacos llenos y una tos que no se le quitó en años.\"}','{\"text\": \"En su taller trabajó la piedra a su manera: unas losas pulidas, otras labradas, una en forma de columna, otras como ladrillos. «Al Pez le da igual la talla», decía. «Lo que reconoce es la piedra».\"}','{\"text\": \"Las llevaron al Llano de las Cumbres, y él las asentó con cuidado: nueve losas, tres por tres, lisas como una mesa. Ileana quiso saber si con aquello bastaba.\"}','{\"text\": \"—No sé lo que va encima, muchacha. Yo hago suelos, no oraciones. Pero los altares viejos tienen marcas de fuego, y nunca he visto uno entero. Lo que se le ofrece al Pez no vuelve.\\\\n\\\\n(Continúa en el volumen tercero).\"}']}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas del Viento, III\",author:\"Cronista del Llano\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DEL VIENTO\\\\n\\\\nVolumen tercero:\\\\nLas estrellas del lomo\"}','{\"text\": \"Ileana pasó aquel invierno mirando el altar vacío. Una noche despejada, tumbada sobre las losas, contó las estrellas que recordaba en el lomo del Pez. Eran muchas, pero cuatro brillaban más que el resto.\"}','{\"text\": \"Formaban un cuadrado perfecto en su espalda, una en cada esquina. «Si quiere reconocer su sitio», pensó, «tiene que ver desde arriba el mismo dibujo que lleva puesto».\"}','{\"text\": \"Las antorchas no servían: se apagaban con el viento del llano. Las estrellas del Pez no se apagan nunca. Hacía falta una luz que no ardiera.\"}','{\"text\": \"Esa luz solo existe en la tierra del Fin, más allá del vacío: varas blancas que brillan sin llama en las torres de las ciudades que flotan. Ileana fue a buscarlas con dos compañeros. Solo uno volvió con ella.\"}','{\"text\": \"Trajo cuatro varas. Las clavó de pie sobre las losas de las esquinas, mirando al cielo, igual que las estrellas miran hacia fuera desde la espalda del Pez.\"}','{\"text\": \"Su compañero, Odo, quiso poner una quinta en medio y faroles en los lados, para que se viera mejor. Ileana lo detuvo:\\\\n—Los lados se quedan vacíos. Y el centro no es para una luz.\"}','{\"text\": \"—¿Para qué es, entonces?\\\\n—Para lo último —respondió ella—. Para lo que lo despierte todo.\\\\nPero aún no sabía qué era.\\\\n\\\\n(Continúa en el volumen cuarto).\"}']}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas del Viento, IV\",author:\"Cronista del Llano\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DEL VIENTO\\\\n\\\\nVolumen cuarto:\\\\nLa tormenta\"}','{\"text\": \"La respuesta se la dio el herrero de la aldea, un viejo medio sordo que había conocido a su abuelo:\\\\n—Tu abuelo siempre decía que el Pez traía la tormenta. Que antes de verlo, caía un rayo.\"}','{\"text\": \"Ileana lo recordó entonces: un trueno en un día sin nubes y, al levantar la vista, el Pez bajando entre la luz. No era que el Pez trajera el rayo. Era el rayo el que lo traía a él.\"}','{\"text\": \"El herrero subió al tejado de la fragua y arrancó la punta de cobre que llevaba años atrayendo las tormentas lejos de las casas.\\\\n—Llévatela. A mí ya no me hace falta.\"}','{\"text\": \"Ileana subió sola al llano. Con la luz de las cuatro varas a su alrededor, alzó la punta de cobre en el centro del altar. Fue lo último que puso.\"}','{\"text\": \"El altar estalló en luz. Cayó un rayo del cielo limpio, y la piedra y las varas se hicieron polvo. Muy arriba, una sombra blanca empezó a bajar en espiral, cantando por primera vez en años.\"}','{\"text\": \"Pero no la reconoció, y se lanzó contra ella desde el cielo. Ileana vio que, tras dejarse caer de cabeza contra el suelo, el Pez se quedaba tendido y aturdido, y que ese era el momento de herirlo.\"}','{\"text\": \"Cuando por fin le hizo sangre, el Pez se partió en dos y, más tarde, en cuatro. Todos nadaban igual, pero solo uno era de carne: los demás se deshacían al primer golpe, como reflejos en el agua.\"}','{\"text\": \"No sé cómo terminó aquella pelea. Ileana nunca quiso contármelo. Solo me dijo que, cuando todo acabó, el viento del llano volvió a saber adónde ir.\\\\n\\\\n— Fin de las Crónicas del Viento.\"}']}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -106,10 +106,36 @@ public final class Cara {
             darEfectos(jugador, medallon.medallon());
         }
 
+        capaMelena(jugador, actual.is(ModuloRoles.CAPA_MELENA.get()), haCambiado);
+
         if (haCambiado) {
             ULTIMO_ENVIADO.put(jugador.getUUID(), actual.copy());
             RolesRed.CANAL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> jugador),
                     new CaraPacket(jugador.getId(), actual.copy()));
+        }
+    }
+
+    // ---------- CAPA DE MELENA: Fuerza I y resistencia al empuje ----------
+
+    private static final UUID EMPUJE_CAPA = UUID.fromString("b6d2a0f4-7c1e-4b8a-9e33-5a1c2f0d7e41");
+
+    private static void capaMelena(ServerPlayer jugador, boolean puesta, boolean haCambiado) {
+        var empuje = jugador.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+        var fuerza = net.minecraft.world.effect.MobEffects.DAMAGE_BOOST;
+        if (puesta) {
+            if (haCambiado || jugador.tickCount % TICKS_ENTRE_RENOVACIONES == 0) {
+                jugador.addEffect(new MobEffectInstance(fuerza, DURACION_EFECTO_MEDALLON, 0, true, false, true));
+            }
+            if (empuje != null && empuje.getModifier(EMPUJE_CAPA) == null) {
+                empuje.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(EMPUJE_CAPA,
+                        "yonga_capa_melena", 0.6, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION));
+            }
+        } else if (empuje != null && empuje.getModifier(EMPUJE_CAPA) != null) {
+            empuje.removeModifier(EMPUJE_CAPA);
+            MobEffectInstance activo = jugador.getEffect(fuerza);
+            if (activo != null && activo.isAmbient() && activo.getAmplifier() == 0 && activo.getDuration() <= DURACION_EFECTO_MEDALLON) {
+                jugador.removeEffect(fuerza);
+            }
         }
     }
 

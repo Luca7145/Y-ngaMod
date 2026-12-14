@@ -39,6 +39,15 @@ public class Dardo extends AbstractArrow {
         this.setSoundEvent(SoundEvents.ARROW_HIT);
     }
 
+    /** El que dispara un jugador con su cerbatana: se puede recoger (si no se ha gastado en un bicho). */
+    public static Dardo deJugador(Level nivel, LivingEntity tirador, int tipo) {
+        Dardo dardo = new Dardo(nivel, tirador, tipo);
+        dardo.pickup = tirador instanceof net.minecraft.world.entity.player.Player p && p.getAbilities().instabuild
+                ? Pickup.CREATIVE_ONLY : Pickup.ALLOWED;
+        dardo.setSilent(true);                 // la cerbatana no se oye
+        return dardo;
+    }
+
     public int tipo() {
         return this.entityData.get(TIPO);
     }
@@ -77,14 +86,14 @@ public class Dardo extends AbstractArrow {
         if (this.level().isClientSide && !this.inGround && this.tickCount > 1) {
             this.level().addParticle(new DustParticleOptions(color(tipo()), 0.5f), this.getX(), this.getY(), this.getZ(), 0, 0, 0);
         }
-        if (!this.level().isClientSide && this.inGround && this.inGroundTime > 100) {
+        if (!this.level().isClientSide && this.inGround && this.inGroundTime > (this.pickup == Pickup.DISALLOWED ? 100 : 1200)) {
             this.discard();
         }
     }
 
     @Override
     protected ItemStack getPickupItem() {
-        return ItemStack.EMPTY;
+        return new ItemStack(com.lucarita.yonga.modulos.fe.CerbatanaItem.dardo(tipo()));
     }
 
     @Override

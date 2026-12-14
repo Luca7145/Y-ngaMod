@@ -1,0 +1,47 @@
+{
+  "conditions": [
+    {
+      "type": "yonga:modulo_activo",
+      "modulo": "fe"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PEC",
+    "ALN",
+    "SDQ"
+  ],
+  "key": {
+    "P": {
+      "item": "yonga:pluma_celestial"
+    },
+    "E": {
+      "item": "minecraft:nether_star"
+    },
+    "C": {
+      "item": "yonga:corazon_brasas"
+    },
+    "A": {
+      "item": "yonga:astas"
+    },
+    "L": {
+      "item": "yonga:bloque_lucarita"
+    },
+    "N": {
+      "item": "yonga:nucleo_arenisca"
+    },
+    "S": {
+      "item": "yonga:sello_oro"
+    },
+    "D": {
+      "item": "minecraft:dragon_breath"
+    },
+    "Q": {
+      "item": "yonga:perla_negra"
+    }
+  },
+  "result": {
+    "item": "yonga:exhibidor"
+  }
+}

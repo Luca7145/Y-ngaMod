@@ -113,6 +113,13 @@ public final class ModuloFe {
                     .clientTrackingRange(10)
                     .build("leon_espadachin"));
 
+    // ---------- EL MUERDEOLAS (ser oscuro inferior del agua, tipo piraña) ----------
+    public static final RegistryObject<EntityType<com.lucarita.yonga.modulos.fe.mobs.Muerdeolas>> MUERDEOLAS = ENTIDADES.register("muerdeolas",
+            () -> EntityType.Builder.<com.lucarita.yonga.modulos.fe.mobs.Muerdeolas>of(com.lucarita.yonga.modulos.fe.mobs.Muerdeolas::new, MobCategory.WATER_AMBIENT)
+                    .sized(0.5f, 0.4f)
+                    .clientTrackingRange(6)
+                    .build("muerdeolas"));
+
     // ---------- EL DUENDE (ser oscuro inferior) y su dardo ----------
     public static final RegistryObject<EntityType<Duende>> DUENDE = ENTIDADES.register("duende",
             () -> EntityType.Builder.<Duende>of(Duende::new, MobCategory.AMBIENT)
@@ -138,7 +145,7 @@ public final class ModuloFe {
                     .clientTrackingRange(10)
                     .build("enano_madre_oscuro"));
 
-    // ---------- EL CENTINELA DE PIEDRA (ser luminoso superior) y su estatua trampa ----------
+    // ---------- EL CENTINELA DE ARENISCA (ser luminoso superior) y su estatua trampa ----------
     public static final RegistryObject<EntityType<Centinela>> CENTINELA = ENTIDADES.register("centinela",
             () -> EntityType.Builder.<Centinela>of(Centinela::new, MobCategory.MONSTER)
                     .sized(1.4f, 2.9f)
@@ -184,6 +191,30 @@ public final class ModuloFe {
                     .clientTrackingRange(16)
                     .updateInterval(1)
                     .build("pez_ilusion"));
+
+    // ---------- EL ANVERSO (jefe final): la cara colosal de la grieta del cielo, sus manos y sus seis reliquias ----------
+    public static final RegistryObject<EntityType<com.lucarita.yonga.modulos.fe.anverso.Anverso>> ANVERSO = ENTIDADES.register("anverso",
+            () -> EntityType.Builder.<com.lucarita.yonga.modulos.fe.anverso.Anverso>of(com.lucarita.yonga.modulos.fe.anverso.Anverso::new, MobCategory.MONSTER)
+                    .sized(5.0f, 6.0f)
+                    .fireImmune()
+                    .clientTrackingRange(20)
+                    .updateInterval(1)
+                    .build("anverso"));
+    public static final RegistryObject<EntityType<com.lucarita.yonga.modulos.fe.anverso.EsquirlaCielo>> ESQUIRLA_CIELO = ENTIDADES.register("esquirla_cielo",
+            () -> EntityType.Builder.<com.lucarita.yonga.modulos.fe.anverso.EsquirlaCielo>of(com.lucarita.yonga.modulos.fe.anverso.EsquirlaCielo::new, MobCategory.MISC)
+                    .sized(0.9f, 0.9f)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .build("esquirla_cielo"));
+
+    // ---------- TÁLASA, LA MAREA NEGRA (cuarto jefe): el pulpo de agua negra del fondo del mar ----------
+    public static final RegistryObject<EntityType<com.lucarita.yonga.modulos.fe.mobs.Talasa>> TALASA = ENTIDADES.register("talasa",
+            () -> EntityType.Builder.<com.lucarita.yonga.modulos.fe.mobs.Talasa>of(com.lucarita.yonga.modulos.fe.mobs.Talasa::new, MobCategory.MONSTER)
+                    .sized(3.0f, 3.0f)
+                    .fireImmune()
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .build("talasa"));
 
     // ---------- ZOR EL QUEMADO (segundo jefe): el dragón serpiente que sale de la tierra ----------
     public static final RegistryObject<EntityType<ZorElQuemado>> ZOR = ENTIDADES.register("zor",
@@ -232,6 +263,81 @@ public final class ModuloFe {
     public static final RegistryObject<Item> HUEVO_LEON_ESPADACHIN = ITEMS.register("huevo_leon_espadachin",
             () -> new ForgeSpawnEggItem(LEON_ESPADACHIN, 0xC69850, 0xEAE6DA, new Item.Properties()));
 
+    // ---------- BOTÍN de los mobs de fe (las tablas, en data/yonga/loot_tables/entities) ----------
+    public static final RegistryObject<Item> POLVO_HADA = ITEMS.register("polvo_hada",
+            () -> new PolvoHadaItem(false, new Item.Properties()));
+    public static final RegistryObject<Item> POLVO_HADA_OSCURA = ITEMS.register("polvo_hada_oscura",
+            () -> new PolvoHadaItem(true, new Item.Properties()));
+    // Duende: dardos (de su máscara) y, rara vez, su cerbatana
+    public static final RegistryObject<Item> DARDO_VENENO = ITEMS.register("dardo_veneno", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> DARDO_NAUSEA = ITEMS.register("dardo_nausea", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> DARDO_LENTITUD = ITEMS.register("dardo_lentitud", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CERBATANA = ITEMS.register("cerbatana",
+            () -> new CerbatanaItem(new Item.Properties().durability(200)));
+    // Gnomo: hebra de su barba
+    public static final RegistryObject<Item> HEBRA_BARBA = ITEMS.register("hebra_barba", () -> new Item(new Item.Properties()));
+    // Muerdeolas: él mismo (crudo te deja sangrando) y, a veces, sus dientes
+    public static final RegistryObject<Item> MUERDEOLAS_CRUDO = ITEMS.register("muerdeolas_crudo",
+            () -> new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(2)
+                    .saturationMod(0.1f).build())) {
+                @Override
+                public net.minecraft.world.item.ItemStack finishUsingItem(net.minecraft.world.item.ItemStack comida,
+                        net.minecraft.world.level.Level nivel, net.minecraft.world.entity.LivingEntity quien) {
+                    if (!nivel.isClientSide) {
+                        com.lucarita.yonga.modulos.sangrado.Sangrado.intentarAplicar(quien, quien.getRandom(),
+                                new com.lucarita.yonga.modulos.sangrado.Sangrado.Tabla(0f, 0f, 1f, 200));   // te muerde por dentro
+                    }
+                    return super.finishUsingItem(comida, nivel, quien);
+                }
+            });
+    public static final RegistryObject<Item> MUERDEOLAS_COCINADO = ITEMS.register("muerdeolas_cocinado",
+            () -> new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(6)
+                    .saturationMod(0.8f).build())));
+    public static final RegistryObject<Item> DIENTE_MUERDEOLAS = ITEMS.register("diente_muerdeolas", () -> new Item(new Item.Properties()));
+    // Con la pluma celestial: la flecha que nunca se gasta
+    public static final RegistryObject<Item> FLECHA_CELESTIAL = ITEMS.register("flecha_celestial", FlechaCelestialItem::new);
+    // Con el corazón de brasas: el horno que no necesita combustible
+    public static final RegistryObject<Block> HORNO_BRASAS = BLOQUES.register("horno_brasas", HornoBrasas::new);
+    public static final RegistryObject<Item> HORNO_BRASAS_ITEM = ITEMS.register("horno_brasas",
+            () -> new net.minecraft.world.item.BlockItem(HORNO_BRASAS.get(), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<BlockEntityType<HornoBrasas.Entidad>> HORNO_BRASAS_ENTIDAD = ENTIDADES_BLOQUE.register("horno_brasas",
+            () -> BlockEntityType.Builder.of(HornoBrasas.Entidad::new, HORNO_BRASAS.get()).build(null));
+    // Con la perla negra: la perla de Ender que no se gasta
+    public static final RegistryObject<Item> PERLA_ABISMO = ITEMS.register("perla_abismo", PerlaAbismoItem::new);
+    // El exhibidor: pedestal para enseñar trofeos y el centro del altar del Anverso
+    public static final RegistryObject<Block> EXHIBIDOR = BLOQUES.register("exhibidor", com.lucarita.yonga.modulos.fe.anverso.Exhibidor::new);
+    public static final RegistryObject<Item> EXHIBIDOR_ITEM = ITEMS.register("exhibidor",
+            () -> new net.minecraft.world.item.BlockItem(EXHIBIDOR.get(), new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<BlockEntityType<com.lucarita.yonga.modulos.fe.anverso.Exhibidor.Entidad>> EXHIBIDOR_ENTIDAD =
+            ENTIDADES_BLOQUE.register("exhibidor", () -> BlockEntityType.Builder.of(com.lucarita.yonga.modulos.fe.anverso.Exhibidor.Entidad::new, EXHIBIDOR.get()).build(null));
+    // Gárgola: su ala (de un solo uso)
+    public static final RegistryObject<Item> ALA_GARGOLA = ITEMS.register("ala_gargola",
+            () -> new AlaGargolaItem(new Item.Properties().stacksTo(16)));
+    // Las piezas únicas de los jefes (como la estrella del Nether)
+    public static final RegistryObject<Item> PLUMA_CELESTIAL = ITEMS.register("pluma_celestial", ObjetoJefe::new);
+    public static final RegistryObject<Item> CORAZON_BRASAS = ITEMS.register("corazon_brasas", ObjetoJefe::new);
+    public static final RegistryObject<Item> SELLO_ORO = ITEMS.register("sello_oro", ObjetoJefe::new);
+    public static final RegistryObject<Item> PERLA_NEGRA = ITEMS.register("perla_negra", ObjetoJefe::new);
+    public static final RegistryObject<Item> CORONA_ANVERSO = ITEMS.register("corona_anverso", ObjetoJefe::new);
+
+    public static final RegistryObject<Item> MELENA = ITEMS.register("melena",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ASTAS = ITEMS.register("astas",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> YELMO_ASTAS = ITEMS.register("yelmo_astas",
+            () -> new net.minecraft.world.item.ArmorItem(com.lucarita.yonga.core.ModArmaduras.ASTAS,
+                    net.minecraft.world.item.ArmorItem.Type.HELMET, new Item.Properties()));
+    /** El núcleo de arenisca (lo suelta el centinela): lo que hace falta en el centro del ritual del Rey. */
+    public static final RegistryObject<Block> NUCLEO_ARENISCA = BLOQUES.register("nucleo_arenisca",
+            () -> new Block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .mapColor(net.minecraft.world.level.material.MapColor.SAND).strength(1.5f)
+                    .sound(net.minecraft.world.level.block.SoundType.STONE).lightLevel(e -> 10)));
+    public static final RegistryObject<Item> NUCLEO_ARENISCA_ITEM = ITEMS.register("nucleo_arenisca",
+            () -> new net.minecraft.world.item.BlockItem(NUCLEO_ARENISCA.get(), new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+
+    public static final RegistryObject<Item> HUEVO_MUERDEOLAS = ITEMS.register("huevo_muerdeolas",
+            () -> new ForgeSpawnEggItem(MUERDEOLAS, 0x1E1428, 0x8A3CC8, new Item.Properties()));
+
     public static final RegistryObject<Item> HUEVO_DUENDE = ITEMS.register("huevo_duende",
             () -> new ForgeSpawnEggItem(DUENDE, 0x7C40A8, 0x46A03C, new Item.Properties()));
 
@@ -251,6 +357,11 @@ public final class ModuloFe {
 
     public static final RegistryObject<Item> HUEVO_PEZ_DEL_VIENTO = ITEMS.register("huevo_pez_del_viento",
             () -> new ForgeSpawnEggItem(PEZ_DEL_VIENTO, 0xEEECE6, 0x9CC8FF, new Item.Properties()));
+    public static final RegistryObject<Item> HUEVO_ANVERSO = ITEMS.register("huevo_anverso",
+            () -> new ForgeSpawnEggItem(ANVERSO, 0x0A0608, 0xD0202E, new Item.Properties()));
+    public static final RegistryObject<Item> HUEVO_TALASA = ITEMS.register("huevo_talasa",
+            () -> new ForgeSpawnEggItem(TALASA, 0x0C1420, 0x2BD4C8, new Item.Properties()));
+
     public static final RegistryObject<Item> HUEVO_ZOR = ITEMS.register("huevo_zor",
             () -> new ForgeSpawnEggItem(ZOR, 0x1C1816, 0xFF5A14, new Item.Properties()));
     public static final RegistryObject<Item> HUEVO_REY_ARENISCA = ITEMS.register("huevo_rey_arenisca",
@@ -318,6 +429,10 @@ public final class ModuloFe {
     public static final RegistryObject<RecipeSerializer<RecetaLibro>> RECETA_LIBRO =
             RECETAS.register("libro_hechizo", RecetaLibro.Serializer::new);
 
+    // "yonga:sellar": sello de oro + un bloque = el bloque sellado (el sello se queda en la mesa)
+    public static final RegistryObject<RecipeSerializer<Sellos.Receta>> RECETA_SELLO =
+            RECETAS.register("sellar", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(Sellos.Receta::new));
+
     private ModuloFe() {}
 
     private static RegistryObject<Item> libro(String nombre, Hechizo hechizo) {
@@ -335,8 +450,27 @@ public final class ModuloFe {
         MinecraftForge.EVENT_BUS.addListener(AcechoAstado::alTickJugador);
         MinecraftForge.EVENT_BUS.addListener(Astado::alMontarODesmontar);
         MinecraftForge.EVENT_BUS.addListener(Gargola::alMontarODesmontar);
+        MinecraftForge.EVENT_BUS.addListener(Gargola::alElegirObjetivo);
+        MinecraftForge.EVENT_BUS.addListener(com.lucarita.yonga.modulos.fe.mobs.GargolasAldea::alTickNivel);
+        MinecraftForge.EVENT_BUS.addListener(AlaGargolaItem::alTickJugador);
+        // El sello real
+        MinecraftForge.EVENT_BUS.addListener(Sellos::alUsar);
+        MinecraftForge.EVENT_BUS.addListener(Sellos::alRomper);
+        MinecraftForge.EVENT_BUS.addListener(Sellos::alExplotar);
+        MinecraftForge.EVENT_BUS.addListener(Sellos::alDestruirMob);
+        MinecraftForge.EVENT_BUS.addListener(Sellos::alPiston);
+        MinecraftForge.EVENT_BUS.addListener(Sellos::alColocar);
+        MinecraftForge.EVENT_BUS.addListener(Sellos::alTooltip);
+        MinecraftForge.EVENT_BUS.addListener(Sellos::alAparecerEntidad);
         MinecraftForge.EVENT_BUS.addListener(RitualPez::alColocar);
         MinecraftForge.EVENT_BUS.addListener(RitualZor::alColocar);
+        // El yelmo de astas: visión nocturna y miedo de los luminosos inferiores
+        MinecraftForge.EVENT_BUS.addListener(com.lucarita.yonga.modulos.fe.mobs.YelmoAstas::alTickJugador);
+        MinecraftForge.EVENT_BUS.addListener(com.lucarita.yonga.modulos.fe.mobs.YelmoAstas::alTickMob);
+        // El Wither (oscuro) y la dragona del End (luminosa) son jefes de fe
+        MinecraftForge.EVENT_BUS.addListener(com.lucarita.yonga.modulos.fe.mobs.JefesVanilla::alAtacar);
+        MinecraftForge.EVENT_BUS.addListener(com.lucarita.yonga.modulos.fe.mobs.JefesVanilla::alTick);
+        MinecraftForge.EVENT_BUS.addListener(com.lucarita.yonga.modulos.fe.mobs.RitualTalasa::alColocar);
         MinecraftForge.EVENT_BUS.addListener(RitualRey::alColocar);
         MinecraftForge.EVENT_BUS.addListener(ReyDeArenisca::alCaer);
         MinecraftForge.EVENT_BUS.addListener(ZorElQuemado::alMontarODesmontar);
@@ -349,6 +483,7 @@ public final class ModuloFe {
         MinecraftForge.EVENT_BUS.addListener(ManaDatos::alTick);
         MinecraftForge.EVENT_BUS.addListener(Hechizos::alCaer);
         MinecraftForge.EVENT_BUS.addListener(Hechizos::alCaerRayo);
+        MinecraftForge.EVENT_BUS.addListener(com.lucarita.yonga.modulos.fe.hechizos.HechizosSupremos::alTick);   // rayos III y agujero negro
         MinecraftForge.EVENT_BUS.addListener(Hechizos::alSalir);
 
         // Orbes de fe al matar mobs
@@ -380,6 +515,9 @@ public final class ModuloFe {
         evento.put(LEON_ARQUERO.get(), LeonDeGuerra.atributosArquero().build());
         evento.put(LEON_ESPADACHIN.get(), LeonDeGuerra.atributosEspadachin().build());
         evento.put(DUENDE.get(), Duende.atributos().build());
+        evento.put(TALASA.get(), com.lucarita.yonga.modulos.fe.mobs.Talasa.atributos().build());
+        evento.put(ANVERSO.get(), com.lucarita.yonga.modulos.fe.anverso.Anverso.atributos().build());
+        evento.put(MUERDEOLAS.get(), com.lucarita.yonga.modulos.fe.mobs.Muerdeolas.atributos().build());
         evento.put(CENTINELA.get(), Centinela.atributos().build());
         evento.put(GNOMO.get(), Gnomo.atributos().build());
         evento.put(GARGOLA.get(), Gargola.atributos().build());
@@ -410,6 +548,8 @@ public final class ModuloFe {
                 Gnomo::puedeAparecer, SpawnPlacementRegisterEvent.Operation.REPLACE);
         evento.register(DUENDE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Duende::puedeAparecer, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        evento.register(MUERDEOLAS.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.lucarita.yonga.modulos.fe.mobs.Muerdeolas::puedeAparecer, SpawnPlacementRegisterEvent.Operation.REPLACE);
         for (RegistryObject<EntityType<Enano>> enano : java.util.List.of(ENANO, ENANO_OSCURO)) {
             evento.register(enano.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     Enano::puedeAparecer, SpawnPlacementRegisterEvent.Operation.REPLACE);

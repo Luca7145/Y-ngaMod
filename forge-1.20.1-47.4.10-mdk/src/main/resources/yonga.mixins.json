@@ -6,6 +6,9 @@
   "refmap": "yonga.refmap.json",
   "mixins": [
     "AnvilMenuMixin",
+    "BlockItemMixin",
+    "CrossbowItemMixin",
+    "IngredientMixin",
     "InventoryMenuMixin",
     "PlayerMixin",
     "SlotAccessor",
@@ -16,7 +19,8 @@
     "SoundManagerAccessor",
     "SoundEngineAccessor",
     "ItemInHandRendererMixin",
-    "CreativeModeInventoryScreenMixin"
+    "CreativeModeInventoryScreenMixin",
+    "MinecraftMixin"
   ],
   "injectors": {
     "defaultRequire": 1

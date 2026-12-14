@@ -137,5 +137,8 @@ public final class ModuloArmas {
         MinecraftForge.EVENT_BUS.addListener(Aturdimiento::alAtacarAlguien);
         MinecraftForge.EVENT_BUS.addListener(Aturdimiento::alAtacarJugador);
         MinecraftForge.EVENT_BUS.addListener(Aturdimiento::alSaltar);
+        // Mobs con armas del herrero (que nunca sueltan)
+        MinecraftForge.EVENT_BUS.addListener(ArmasEnMobs::alAparecer);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, ArmasEnMobs::alSoltar);
     }
 }

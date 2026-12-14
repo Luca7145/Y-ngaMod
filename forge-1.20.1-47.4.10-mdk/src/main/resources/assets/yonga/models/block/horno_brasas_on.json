@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "yonga:block/horno_brasas_top",
+    "front": "yonga:block/horno_brasas_front_on",
+    "side": "yonga:block/horno_brasas_side"
+  }
+}

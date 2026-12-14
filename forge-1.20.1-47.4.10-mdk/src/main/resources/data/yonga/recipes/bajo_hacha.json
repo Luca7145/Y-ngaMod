@@ -3,6 +3,10 @@
     {
       "type": "yonga:modulo_activo",
       "modulo": "roles"
+    },
+    {
+      "type": "yonga:modulo_activo",
+      "modulo": "fe"
     }
   ],
   "type": "yonga:receta_oficio",
@@ -22,7 +26,7 @@
       "item": "minecraft:note_block"
     },
     "S": {
-      "item": "minecraft:string"
+      "item": "yonga:hebra_barba"
     },
     "P": {
       "item": "minecraft:stick"

@@ -16,8 +16,8 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Marca a los jefes (Pez del viento, Zor el quemado, el Rey de Arenisca...). Atacan a cualquiera, y al morir no dan
- * ni quitan fe (sería muchísima): su premio es la experiencia.
+ * Marca a los jefes (Pez del viento, Zor el quemado, el Rey de Arenisca, Tálasa...). Atacan a cualquiera. Al morir
+ * sueltan mucha experiencia y mucha fe (el 60 % de su vida base, en orbes, para quien los coja; ver OrbesFe.jefe).
  *
  * Todos los jefes REPELEN LAS FLECHAS (excepto las ilusiones del Pez, que se deshacen con cualquier cosa): si una
  * flecha no les hace daño, el juego la hace rebotar sola. Los tridentes y la lanza sí les dan.

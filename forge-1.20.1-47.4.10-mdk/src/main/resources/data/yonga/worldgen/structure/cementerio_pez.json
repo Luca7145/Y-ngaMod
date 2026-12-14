@@ -1,0 +1,9 @@
+{
+  "type": "yonga:ruinas_jefe",
+  "biomes": "#yonga:tiene_ruinas_pez",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "jefe": "pez",
+  "mazmorra": false
+}

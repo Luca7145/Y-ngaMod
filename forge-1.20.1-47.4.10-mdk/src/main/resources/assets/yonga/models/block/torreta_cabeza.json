@@ -1,0 +1,144 @@
+{
+  "textures": {
+    "particle": "yonga:block/torreta_cabeza",
+    "cabeza": "yonga:block/torreta_cabeza"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        10,
+        4.5
+      ],
+      "to": [
+        11.5,
+        15,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cabeza",
+          "uv": [
+            8,
+            0,
+            15,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#cabeza",
+          "uv": [
+            0,
+            0,
+            7,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#cabeza",
+          "uv": [
+            0,
+            0,
+            7,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#cabeza",
+          "uv": [
+            0,
+            0,
+            7,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#cabeza",
+          "uv": [
+            0,
+            0,
+            7,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#cabeza",
+          "uv": [
+            0,
+            0,
+            7,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        11.5,
+        -1.5
+      ],
+      "to": [
+        9,
+        13.5,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cabeza",
+          "uv": [
+            0,
+            9,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#cabeza",
+          "uv": [
+            0,
+            9,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#cabeza",
+          "uv": [
+            0,
+            9,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#cabeza",
+          "uv": [
+            0,
+            9,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#cabeza",
+          "uv": [
+            0,
+            9,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#cabeza",
+          "uv": [
+            0,
+            9,
+            6,
+            11
+          ]
+        }
+      }
+    }
+  ]
+}

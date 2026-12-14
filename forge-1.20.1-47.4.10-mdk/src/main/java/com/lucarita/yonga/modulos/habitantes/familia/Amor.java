@@ -48,8 +48,8 @@ import java.util.UUID;
  * CON EL JUGADOR (solo adultos, nunca parientes, solo si le atrae): todo se decide hablando con la IA.
  *   · noviazgo → si le aprecia lo bastante, acepta salir con él;
  *   · intimidad → solo con su pareja: se queda en ropa interior y la pantalla funde a negro (nunca se ve nada más).
- *     Si son de distinto sexo, puede haber embarazo; el bebé nace en un día;
- *   · casarse → hace falta el ANILLO (clic derecho con él en la mano: le pide matrimonio);
+ *     Si son de distinto sexo, puede haber embarazo; el bebé nace en un día real (ver HabitantesConfig);
+ *   · casarse → hace falta el ANILLO (regalárselo con el botón Regalar es pedirle matrimonio);
  *   · adoptar → casados, a un niño de la aldea sin familia;
  *   · romper.
  * CELOS: si el jugador tiene pareja y se lía con otro, alguien lo ve y corre el rumor; cuando le llega a su pareja,
@@ -62,7 +62,7 @@ public final class Amor {
     private Amor() {}
 
     public static final long DIA = 24000L;
-    private static final int AFINIDAD_NOVIOS = 6;
+    private static final int AFINIDAD_NOVIOS = 4;
 
     public static boolean activo() {
         return HabitantesConfig.ROMANCE.get();
@@ -289,7 +289,7 @@ public final class Amor {
         switch (accion) {
             case "noviazgo" -> {
                 if (estado != 0 || impedimento(f, h, j) != null) return;
-                if (r.opinion < (h.tieneRasgo(Habitante.DESCONFIADO) ? 65 : 50)) return;
+                if (r.opinion < (h.tieneRasgo(Habitante.DESCONFIADO) ? 50 : 35)) return;
                 boolean infiel = !f.parejas(el).isEmpty();
                 f.emparejar(yo, el, Familias.NOVIOS, ahora);
                 corazones(nivel, h);
@@ -303,11 +303,11 @@ public final class Amor {
                 Conversaciones.aviso(j, h, Component.translatable("yonga.amor.ruptura", h.nombrePara(j)));
             }
             case "intimidad" -> {
-                if (estado == 0 || impedimento(f, h, j) != null || r.opinion < Math.max(5, 25 + (50 - h.facilidad()) / 2)) return;
+                if (estado == 0 || impedimento(f, h, j) != null || r.opinion < Math.max(5, 15 + (50 - h.facilidad()) / 3)) return;
                 intimidad(nivel, f, j, h, r);
             }
             case "casarse" -> {
-                if (estado != Familias.NOVIOS || r.opinion < 70) return;
+                if (estado != Familias.NOVIOS || r.opinion < 55) return;
                 for (UUID otra : f.parejas(el)) if (!otra.equals(yo) && f.estado(el, otra) == Familias.CASADOS) return;
                 if (!quitarAnillo(j)) return;
                 f.emparejar(yo, el, Familias.CASADOS, ahora);
@@ -403,6 +403,14 @@ public final class Amor {
                     f.marcar();
                     cuernosHabitante(nivel, h, j.getUUID(), nombreDe(nivel, j), j.getUUID());
                 }
+            }
+        }
+        // Entre dos jugadores: si alguno tenía otra pareja, también corre el rumor
+        if (ea instanceof ServerPlayer ja && eb instanceof ServerPlayer jb) {
+            for (ServerPlayer[] par : new ServerPlayer[][]{{ja, jb}, {jb, ja}}) {
+                boolean otra = false;
+                for (UUID u : f.parejas(par[0].getUUID())) if (!u.equals(par[1].getUUID())) otra = true;
+                if (otra) EntreJugadores.cuernos(nivel, par[0], par[1]);
             }
         }
         if (!pa.sexoConocido() || !pb.sexoConocido() || pa.esMujer() == pb.esMujer()) return;
@@ -574,9 +582,9 @@ public final class Amor {
         String accion = "*Le confiesas lo que sientes y le pides salir*";
         String imp = impedimento(f, h, j);
         int estado = f.estado(h.getUUID(), j.getUUID());
-        int umbral = (h.tieneRasgo(Habitante.DESCONFIADO) ? 65 : 50) + penalizacion(nivel, h, j.getUUID());
+        int umbral = (h.tieneRasgo(Habitante.DESCONFIADO) ? 50 : 35) + penalizacion(nivel, h, j.getUUID());
         // Con pareja, pero poco fiel y loco por ti: deja a su pareja
-        boolean dejaPorTi = "pareja".equals(imp) && h.infielDeNatural() && r.opinion >= Math.max(85, umbral + 30);
+        boolean dejaPorTi = "pareja".equals(imp) && h.infielDeNatural() && r.opinion >= Math.max(70, umbral + 25);
         String clave;
         if (estado > 0) clave = "ya_pareja";
         else if (dejaPorTi) clave = "deja_por_ti";
@@ -649,11 +657,11 @@ public final class Amor {
         }
         // Opinión que hace falta: con pareja, poca; sin serlo, algo más; con su propia pareja de por medio, más aún.
         // Lo "facilón" que sea la sube o la baja hasta 25 puntos.
-        int ajuste = (50 - h.facilidad()) / 2;
-        int umbral = estado > 0 ? Math.max(5, 25 + ajuste)
-                : Math.max(10, (tentacion ? 55 : 40) + ajuste + penalizacion(nivel, h, j.getUUID()));
+        int ajuste = (50 - h.facilidad()) / 3;
+        int umbral = estado > 0 ? Math.max(5, 15 + ajuste)
+                : Math.max(10, (tentacion ? 40 : 28) + ajuste + penalizacion(nivel, h, j.getUUID()));
         if (r.opinion < umbral) {
-            boolean ofende = estado == 0 && r.opinion < umbral - 25;
+            boolean ofende = estado == 0 && r.opinion < umbral - 40;
             if (ofende) {
                 r.cambiarOpinion(-3);
                 String quien = nombreDe(nivel, j);
@@ -677,9 +685,9 @@ public final class Amor {
     }
 
     /** Clic derecho con el anillo: le pides matrimonio. Acepta si sois novios y te quiere mucho. */
+    /** Le regalas el anillo (en la conversación): le estás pidiendo matrimonio. */
     public static void pedirMano(ServerPlayer j, Habitante h) {
         if (!activo() || h.etapa() < 1 || !(h.level() instanceof ServerLevel nivel)) return;
-        Conversaciones.abrir(j, h);
         if (h.interlocutor() != j) return;           // dormido, enfadado…
         Familias f = Familias.de(nivel.getServer());
         Recuerdo r = h.recuerdo(j);
@@ -693,7 +701,7 @@ public final class Amor {
                 : estado == Familias.CASADOS ? "ya_casados"
                 : estado == 0 ? "sin_salir"
                 : casadoConOtro ? "casado_otro"
-                : r.opinion < 70 ? "pronto" : "boda";
+                : r.opinion < 55 ? "pronto" : "boda";
         Conversaciones.reaccion(j, h, accion, respuesta(h, clave));
         if (clave.equals("boda")) {
             accion(j, h, r, "casarse");
@@ -866,6 +874,9 @@ public final class Amor {
         d.register(Commands.literal("yonga").then(Commands.literal("sexo")
                 .then(Commands.literal("hombre").executes(c -> ponerSexo(c.getSource(), Familias.HOMBRE)))
                 .then(Commands.literal("mujer").executes(c -> ponerSexo(c.getSource(), Familias.MUJER))))
+                .then(Commands.literal("responder")
+                        .then(Commands.literal("si").executes(c -> EntreJugadores.responder(c.getSource().getPlayerOrException(), true)))
+                        .then(Commands.literal("no").executes(c -> EntreJugadores.responder(c.getSource().getPlayerOrException(), false))))
                 .then(Commands.literal("familia").executes(c -> {
                     Arbol.enviar(c.getSource().getPlayerOrException());
                     return 1;

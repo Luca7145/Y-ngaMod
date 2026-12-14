@@ -4,20 +4,15 @@ import com.lucarita.yonga.modulos.fe.Oracion;
 import com.lucarita.yonga.core.GolpeCargado;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.GrindstoneMenu;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterials;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.Mob;
@@ -58,9 +53,12 @@ import java.util.UUID;
  *      · Usar el yunque con un arma, armadura o herramienta (reparar, encantar con libros, juntar): 4.
  *        Cambiar solo el nombre no cuenta.
  *      · Usar la piedra de afilar con un arma, armadura o herramienta de hierro o mejor: 2.
- *  - Ingeniero: 1 por cada 20 bloques que rompas con un hacha, un pico o una pala (cualquiera, también
- *    los instrumentos-herramienta). No cuentan los bloques que se rompen al instante (hierba alta, flores,
- *    antorchas...) ni los que acaba de poner un jugador (para que poner y quitar no sirva).
+ *  - Ingeniero: construir y despejar. 1 por cada 15 bloques que pongas y 1 por cada 25 que rompas con un hacha,
+ *    un pico o una pala (cualquiera, también los instrumentos-herramienta), en supervivencia. Un ingeniero que
+ *    alterna las dos cosas, ~100 por hora. No cuentan los bloques que se rompen al instante (antorchas, flores,
+ *    andamios...) ni los líquidos. Para que poner y quitar no sirva: romper un bloque que puso un jugador hace
+ *    poco no da nada, y si lo había puesto un ingeniero se le descuenta lo que ganó por ponerlo; y volver a poner
+ *    en el mismo sitio un bloque que acaba de quitar tampoco cuenta.
  */
 public final class ExperienciaOficio {
 
@@ -78,7 +76,8 @@ public final class ExperienciaOficio {
     private static final int PUNTOS_YUNQUE = 4;
     private static final int PUNTOS_PIEDRA_AFILAR = 2;
 
-    private static final int BLOQUES_POR_PUNTO_INGENIERO = 20;
+    private static final int PUESTOS_POR_PUNTO_INGENIERO = 15;
+    private static final int ROTOS_POR_PUNTO_INGENIERO = 25;
     private static final int RECORDAR_PUESTOS = 10000;          // últimos bloques puestos por jugadores
 
     private static final int TICKS_FANTASMA_POR_PUNTO = 20 * 60;
@@ -90,9 +89,18 @@ public final class ExperienciaOficio {
     private static final Map<UUID, Integer> TICKS_REZANDO = new HashMap<>();
     private static final Map<UUID, Integer> GOLPES = new HashMap<>();
     private static final Map<UUID, Integer> FUNDIDOS = new HashMap<>();
+    private static final Map<UUID, Integer> PUESTOS_INGENIERO = new HashMap<>();
     private static final Map<UUID, Integer> ROTOS = new HashMap<>();
-    // Bloques que han puesto jugadores hace poco (dimensión + posición). Se olvidan los más antiguos.
-    private static final Set<String> PUESTOS = Collections.newSetFromMap(new LinkedHashMap<>(16, 0.75f, false) {
+    // Bloques que han puesto ingenieros hace poco (dimensión + posición → quién) y sitios de los que acaban de
+    // quitar algo. Se olvidan los más antiguos.
+    private static final UUID NADIE = new UUID(0, 0);
+    private static final Map<String, UUID> PUESTOS = new LinkedHashMap<>(16, 0.75f, false) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, UUID> masAntiguo) {
+            return size() > RECORDAR_PUESTOS;
+        }
+    };
+    private static final Set<String> QUITADOS = Collections.newSetFromMap(new LinkedHashMap<>(16, 0.75f, false) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<String, Boolean> masAntiguo) {
             return size() > RECORDAR_PUESTOS;
@@ -241,28 +249,53 @@ public final class ExperienciaOficio {
         return item instanceof ShieldItem || item instanceof CrossbowItem;
     }
 
-    // ---------- INGENIERO: romper bloques con herramientas ----------
+    // ---------- INGENIERO: construir (poner bloques) y despejar (romperlos con herramientas) ----------
 
     public static void alPonerBloque(BlockEvent.EntityPlaceEvent evento) {
-        if (evento.getEntity() instanceof Player && !evento.getLevel().isClientSide()) {
-            PUESTOS.add(clave(evento.getLevel(), evento.getPos()));
+        if (!(evento.getEntity() instanceof ServerPlayer jugador) || evento.getLevel().isClientSide()) {
+            return;
         }
+        if (jugador.isCreative() || RolDatos.obtenerRol(jugador) != Rol.INGENIERO) {
+            PUESTOS.put(clave(evento.getLevel(), evento.getPos()), NADIE);   // puesto por otro: romperlo no da nada
+            return;
+        }
+        var estado = evento.getPlacedBlock();
+        if (estado.isAir() || estado.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock
+                || estado.getDestroySpeed(evento.getLevel(), evento.getPos()) <= 0) {
+            return;   // antorchas, flores, andamios, líquidos...
+        }
+        String clave = clave(evento.getLevel(), evento.getPos());
+        if (QUITADOS.remove(clave)) {
+            return;   // vuelve a poner donde acaba de quitar
+        }
+        PUESTOS.put(clave, jugador.getUUID());
+        contar(jugador, PUESTOS_INGENIERO, 1, PUESTOS_POR_PUNTO_INGENIERO);
     }
 
     public static void alRomperBloque(BlockEvent.BreakEvent evento) {
-        boolean recienPuesto = PUESTOS.remove(clave(evento.getLevel(), evento.getPos()));
-        if (!(evento.getPlayer() instanceof ServerPlayer jugador) || jugador.isCreative() || recienPuesto
-                || RolDatos.obtenerRol(jugador) != Rol.INGENIERO
-                || evento.getState().getDestroySpeed(evento.getLevel(), evento.getPos()) <= 0) {
+        String clave = clave(evento.getLevel(), evento.getPos());
+        UUID quien = PUESTOS.remove(clave);
+        if (quien != null && !quien.equals(NADIE)) {
+            // Era un bloque recién puesto por un ingeniero: se le quita lo que ganó por ponerlo
+            PUESTOS_INGENIERO.merge(quien, -1, Integer::sum);
+        }
+        if (!(evento.getPlayer() instanceof ServerPlayer jugador) || RolDatos.obtenerRol(jugador) != Rol.INGENIERO) {
             return;
+        }
+        QUITADOS.add(clave);
+        if (quien != null || jugador.isCreative()
+                || evento.getState().getDestroySpeed(evento.getLevel(), evento.getPos()) <= 0) {
+            return;   // recién puesto, en creativo, o de los que se rompen al instante
         }
         ItemStack herramienta = jugador.getMainHandItem();
         // Por tipo (vale para las de cualquier mod, también los instrumentos) o por etiqueta
-        boolean esHerramienta = herramienta.getItem() instanceof AxeItem || herramienta.getItem() instanceof PickaxeItem
-                || herramienta.getItem() instanceof ShovelItem
-                || herramienta.is(ItemTags.AXES) || herramienta.is(ItemTags.PICKAXES) || herramienta.is(ItemTags.SHOVELS);
+        boolean esHerramienta = herramienta.getItem() instanceof net.minecraft.world.item.AxeItem
+                || herramienta.getItem() instanceof net.minecraft.world.item.PickaxeItem
+                || herramienta.getItem() instanceof net.minecraft.world.item.ShovelItem
+                || herramienta.is(net.minecraft.tags.ItemTags.AXES) || herramienta.is(net.minecraft.tags.ItemTags.PICKAXES)
+                || herramienta.is(net.minecraft.tags.ItemTags.SHOVELS);
         if (esHerramienta) {
-            contar(jugador, ROTOS, 1, BLOQUES_POR_PUNTO_INGENIERO);
+            contar(jugador, ROTOS, 1, ROTOS_POR_PUNTO_INGENIERO);
         }
     }
 
@@ -274,11 +307,11 @@ public final class ExperienciaOficio {
     /** Suma "cantidad" al contador del jugador y da 1 punto por cada "porPunto". */
     private static void contar(ServerPlayer jugador, Map<UUID, Integer> contador, int cantidad, int porPunto) {
         int total = contador.getOrDefault(jugador.getUUID(), 0) + cantidad;
-        int puntos = total / porPunto;
+        int puntos = total > 0 ? total / porPunto : 0;     // en negativo (descuentos), hasta recuperarlo no gana
         if (puntos > 0) {
             RolDatos.sumarExperiencia(jugador, puntos);
         }
-        contador.put(jugador.getUUID(), total % porPunto);
+        contador.put(jugador.getUUID(), total - puntos * porPunto);
     }
 
     public static void alSalir(PlayerEvent.PlayerLoggedOutEvent evento) {
@@ -289,5 +322,6 @@ public final class ExperienciaOficio {
         GOLPES.remove(id);
         FUNDIDOS.remove(id);
         ROTOS.remove(id);
+        // (PUESTOS_INGENIERO no se borra: si se borrase, salir y entrar limpiaría los descuentos)
     }
 }

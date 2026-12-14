@@ -37,6 +37,11 @@ public final class HabitantesCliente {
         while (HABLAR.consumeClick()) {
             if (mc.crosshairPickEntity instanceof Habitante habitante && habitante.distanceToSqr(mc.player) <= 6 * 6) {
                 HabitantesRed.CANAL.sendToServer(new ConversacionPacket(habitante.getId(), ConversacionPacket.ABRIR, ""));
+            } else if (mc.crosshairPickEntity instanceof net.minecraft.world.entity.player.Player otro && otro != mc.player
+                    && otro.distanceToSqr(mc.player) <= 6 * 6) {
+                // Otro jugador: el menú de regalar, pedir salir, pasar la noche… (EntreJugadores)
+                HabitantesRed.CANAL.sendToServer(new com.lucarita.yonga.modulos.habitantes.red.InteraccionJugadorPacket(
+                        otro.getId(), com.lucarita.yonga.modulos.habitantes.familia.EntreJugadores.ABRIR));
             }
         }
     }

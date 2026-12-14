@@ -238,6 +238,17 @@ public class Duende extends PathfinderMob implements MobFe {
         }
     }
 
+    /** Botín: dardos de los suyos (de su máscara) y, muy de vez en cuando, su cerbatana. */
+    @Override
+    protected void dropCustomDeathLoot(net.minecraft.world.damagesource.DamageSource fuente, int botin, boolean golpeJugador) {
+        super.dropCustomDeathLoot(fuente, botin, golpeJugador);
+        int cuantos = 2 + this.random.nextInt(3) + (botin > 0 ? this.random.nextInt(botin + 1) : 0);
+        this.spawnAtLocation(new net.minecraft.world.item.ItemStack(com.lucarita.yonga.modulos.fe.CerbatanaItem.dardo(tipo()), cuantos));
+        if (this.random.nextFloat() < 0.05f + 0.01f * botin) {
+            this.spawnAtLocation(com.lucarita.yonga.modulos.fe.ModuloFe.CERBATANA.get());
+        }
+    }
+
     private void soplar(LivingEntity objetivo) {
         Dardo dardo = new Dardo(this.level(), this, tipo());
         double dx = objetivo.getX() - this.getX();

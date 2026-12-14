@@ -3,6 +3,10 @@
     {
       "type": "yonga:modulo_activo",
       "modulo": "roles"
+    },
+    {
+      "type": "yonga:modulo_activo",
+      "modulo": "fe"
     }
   ],
   "type": "yonga:receta_oficio",
@@ -19,7 +23,7 @@
       "item": "yonga:lucarita"
     },
     "S": {
-      "item": "minecraft:string"
+      "item": "yonga:hebra_barba"
     },
     "N": {
       "item": "minecraft:note_block"

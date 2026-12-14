@@ -1,0 +1,9 @@
+{
+  "type": "yonga:ruinas_jefe",
+  "biomes": "#yonga:tiene_ruinas_talasa",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "jefe": "talasa",
+  "mazmorra": false
+}

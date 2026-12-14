@@ -1,0 +1,16 @@
+{
+  "conditions": [
+    {
+      "type": "yonga:modulo_activo",
+      "modulo": "criaturas"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "yonga:pum_pinon"
+  },
+  "result": "yonga:pum_pinon_cocinado",
+  "experience": 0.35,
+  "cookingtime": 200
+}

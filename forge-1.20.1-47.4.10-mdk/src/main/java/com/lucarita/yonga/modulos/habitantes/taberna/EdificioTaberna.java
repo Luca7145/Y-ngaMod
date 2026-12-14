@@ -412,8 +412,10 @@ public final class EdificioTaberna {
         for (int z : new int[]{2, 6}) {
             poner(nivel, s, 7, 1, z, Blocks.OAK_FENCE.defaultBlockState());
             poner(nivel, s, 7, 2, z, Blocks.OAK_PRESSURE_PLATE.defaultBlockState());
-            poner(nivel, s, 6, 1, z, escalera(Blocks.OAK_STAIRS, Direction.WEST, Half.BOTTOM));
-            poner(nivel, s, 8, 1, z, escalera(Blocks.OAK_STAIRS, Direction.EAST, Half.BOTTOM));
+            // Taburetes (los habitantes se sientan en ellos por la tarde)
+            BlockState taburete = com.lucarita.yonga.modulos.habitantes.muebles.Muebles.TODOS.get("taburete").get().defaultBlockState();
+            poner(nivel, s, 6, 1, z, taburete);
+            poner(nivel, s, 8, 1, z, taburete);
         }
         // Faroles colgando del techo
         BlockState farol = Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);

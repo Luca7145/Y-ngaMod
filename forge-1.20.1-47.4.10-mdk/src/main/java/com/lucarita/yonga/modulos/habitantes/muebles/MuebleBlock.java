@@ -223,12 +223,7 @@ public class MuebleBlock extends HorizontalDirectionalBlock {
         if (config.encendible()) {
             if (!nivel.isClientSide) {
                 boolean ahora = !estado.getValue(ENCENDIDO);
-                nivel.setBlock(pos, estado.setValue(ENCENDIDO, ahora), 3);
-                if (config.alto()) {
-                    BlockPos otra = estado.getValue(MITAD) == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
-                    BlockState otroEstado = nivel.getBlockState(otra);
-                    if (otroEstado.is(this)) nivel.setBlock(otra, otroEstado.setValue(ENCENDIDO, ahora), 3);
-                }
+                encender(nivel, pos, estado, ahora);
                 boolean electrico = accion.equals("tele") || accion.equals("ordenador") || accion.equals("lampara");
                 SoundEvent sonido = electrico ? (ahora ? SoundEvents.STONE_BUTTON_CLICK_ON : SoundEvents.STONE_BUTTON_CLICK_OFF)
                         : (ahora ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.CANDLE_EXTINGUISH);
@@ -248,6 +243,17 @@ public class MuebleBlock extends HorizontalDirectionalBlock {
             return InteractionResult.sidedSuccess(nivel.isClientSide);
         }
         return InteractionResult.PASS;
+    }
+
+    /** Enciende o apaga un mueble de los que dan luz (las dos mitades si es de dos alturas). */
+    public static void encender(Level nivel, BlockPos pos, BlockState estado, boolean encendido) {
+        if (!(estado.getBlock() instanceof MuebleBlock m) || !estado.hasProperty(ENCENDIDO)) return;
+        nivel.setBlock(pos, estado.setValue(ENCENDIDO, encendido), 3);
+        if (m.config.alto()) {
+            BlockPos otra = estado.getValue(MITAD) == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
+            BlockState otroEstado = nivel.getBlockState(otra);
+            if (otroEstado.is(m)) nivel.setBlock(otra, otroEstado.setValue(ENCENDIDO, encendido), 3);
+        }
     }
 
     /** Lo que sale al moler (o vacío si eso no se muele). */

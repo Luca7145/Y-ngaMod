@@ -10,6 +10,15 @@
     "yonga:halo",
     "yonga:cuernos",
     "yonga:rosario",
-    "yonga:iman"
+    "yonga:relicario",
+    "yonga:iman",
+    {
+      "id": "yonga:capa_melena",
+      "required": false
+    },
+    {
+      "id": "yonga:mascara_rastreadora",
+      "required": false
+    }
   ]
 }

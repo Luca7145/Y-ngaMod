@@ -37,7 +37,13 @@ public enum ModArmaduras implements ArmorMaterial {
      * modulos/roles/oficios/BotasMuelles). Se reparan con hierro.
      */
     MUELLES("yonga:muelles", 15, 0, 0, 0, 2, 9, 0.0f, 0.0f, SoundEvents.ARMOR_EQUIP_IRON,
-            () -> Ingredient.of(net.minecraft.world.item.Items.IRON_INGOT));
+            () -> Ingredient.of(net.minecraft.world.item.Items.IRON_INGOT)),
+    /**
+     * El yelmo de astas (de las astas del Astado): protege como uno de hierro, da visión nocturna y espanta a los
+     * mobs inferiores luminosos (ver modulos/fe/mobs/YelmoAstas). Se repara con astas.
+     */
+    ASTAS("yonga:astas", 15, 2, 0, 0, 0, 12, 0.0f, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER,
+            () -> Ingredient.of(com.lucarita.yonga.modulos.fe.ModuloFe.ASTAS.get()));
 
     // Durabilidad base de cada pieza (la misma que usa Minecraft), se multiplica por el número del material
     private static final int[] DURABILIDAD_BASE = {11, 16, 15, 13};   // casco, peto, pantalones, botas

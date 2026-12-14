@@ -54,7 +54,13 @@ final class Prompt {
         StringBuilder ultimo = new StringBuilder(texto);
         ultimo.append("\n\n(Nota para ti, no la menciones: contesta a esto en concreto, con palabras nuevas. "
                 + "No repitas ninguna frase que ya hayas dicho.");
-        if (h.tieneTienda() && (Conversaciones.hablaDeTienda(texto) || h.tieneRasgo(Habitante.AVARICIOSO))) {
+        boolean deTienda = h.tieneTienda() && Conversaciones.hablaDeTienda(texto);
+        if (h.tieneTienda() && !deTienda && !h.tieneRasgo(Habitante.AVARICIOSO)) {
+            // Si antes se habló de la tienda y ya no, que no se quede enganchado vendiendo
+            ultimo.append(" Ahora NO te está hablando de comprar ni vender: no saques tu tienda, lo que vendes ni precios;"
+                    + " sigue el tema que él trae.");
+        }
+        if (h.tieneTienda() && (deTienda || h.tieneRasgo(Habitante.AVARICIOSO))) {
             // Lo que tiene AHORA (solo si habla de comprar o vender: si no, la lista arrastraría la charla a la tienda) (puede haber cambiado desde lo último que dijo): nunca ofrece lo que no tiene
             String tienda = h.resumenTienda(jugador);
             ultimo.append(tienda.isEmpty() ? " Ahora mismo no te queda nada a la venta: no ofrezcas nada."
@@ -223,15 +229,11 @@ final class Prompt {
         }
 
         if (h.esLider()) {
-            s.append("Eres el líder de tu aldea (").append(switch (h.epoca()) {
-                        case PREHISTORICA -> mujer ? "la jefa del clan" : "el jefe del clan";
-                        case ANTIGUA -> mujer ? "la magistrada" : "el magistrado";
-                        default -> mujer ? "la alcaldesa" : "el alcalde";
-                    })
+            s.append("Eres el líder de tu aldea (").append(h.epoca().lider(mujer))
                     .append("): te preocupas por los vecinos y hablas con autoridad.\n");
         }
         if (h.esGuardia()) {
-            s.append("Eres ").append(mujer ? "la guardia" : "el guardia").append(" de la aldea: vas armado con ")
+            s.append("Eres ").append(h.epoca().guardia(mujer)).append(" de la aldea: vas armado con ")
                     .append(h.epoca() == Epoca.PREHISTORICA ? "un hacha de piedra o un arco, " : "espada, ").append(
                     "proteges a los vecinos de monstruos, saqueadores y forasteros peligrosos. No vendes nada.\n");
         }
@@ -266,7 +268,7 @@ final class Prompt {
                     : h.epoca() == Epoca.MODERNA ? "se paga con monedas de oro: para ti, escudos"
                     : h.epoca() == Epoca.INDUSTRIAL ? "se paga con monedas de oro: para ti, monedas de veinticinco pesetas"
                     : h.epoca() == Epoca.CONTEMPORANEA ? "aquí se paga con las monedas de oro del forastero, que en el pueblo valen como euros (no hay datáfono ni Bizum que valga)"
-                    : "se paga con monedas de oro") + "; habla de ello solo si sale el tema):" + tienda + "\n");
+                    : "se paga con monedas de oro") + "; habla de ello SOLO si te preguntan por ello, y cuando cambie de tema, olvídalo):" + tienda + "\n");
             int flex = h.flexibilidad();
             s.append(flex <= 10 ? "Regateando eres duro de pelar: casi nunca bajas el precio.\n"
                     : flex >= 25 ? "Regateando eres de manga ancha: te gusta cerrar tratos.\n" : "");
@@ -388,8 +390,8 @@ final class Prompt {
             s.append("El forastero y tú sois pareja (novios).\n");
         }
         if (impedimento == null) {
-            s.append("- Amor: puedes sentir atracción por el forastero y enamorarte si te gusta de verdad y le aprecias; puedes coquetear o rechazarle según tu carácter. ");
-            s.append(h.facilidad() >= 70 ? "Eres bastante lanzado/a en estas cosas. " : h.facilidad() <= 30 ? "Eres muy recatado/a en estas cosas. " : "");
+            s.append("- Amor: el forastero puede gustarte y puedes enamorarte de él con naturalidad si te trata bien y te cae bien; no hace falta conocerle de toda la vida. Coquetea, déjate querer y, si te pide salir y te gusta, dile que sí con ilusión. Rechazarle solo si de verdad te cae mal o no es tu tipo. ");
+            s.append(h.facilidad() >= 70 ? "Eres bastante lanzado/a en estas cosas. " : h.facilidad() <= 30 ? "Eres algo tímido/a en estas cosas, pero no te cierras. " : "");
             if (estado == 0) s.append("Si te pide salir (ser pareja) y de verdad quieres, \"accion\" es \"noviazgo\". ");
             if (estado > 0) {
                 s.append("Si queréis dejarlo, \"romper\". Si los dos queréis intimidad, \"intimidad\": no la describas jamás, solo la insinúas con delicadeza (el resto queda fuera de escena). ");
@@ -484,8 +486,8 @@ final class Prompt {
     private static String papel(Habitante v) {
         boolean m = v.esMujer();
         if (v.etapa() == 1) return m ? "una niña" : "un niño";
-        if (v.esLider()) return m ? "la alcaldesa" : "el alcalde";
-        if (v.esGuardia()) return m ? "la guardia" : "el guardia";
+        if (v.esLider()) return v.epoca().lider(m);
+        if (v.esGuardia()) return v.epoca().guardia(m);
         if (v.oficio() != null) return (m ? "la " : "el ") + v.nombreOficio().getString().toLowerCase();
         return m ? "una vecina" : "un vecino";
     }

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "yonga:item/cerbatana"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "yonga:soplando": 1
+      },
+      "model": "yonga:item/cerbatana_soplando"
+    }
+  ]
+}

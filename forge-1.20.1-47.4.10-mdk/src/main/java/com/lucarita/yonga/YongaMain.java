@@ -57,10 +57,14 @@ public class YongaMain
         CraftingHelper.register(ModuloActivoCondition.Serializer.INSTANCE);
         // Dónde aparecen los mobs de fe (se registra siempre: el JSON que lo usa siempre está)
         AparicionMobsFe.registrar(modEventBus);
-        // Las estatuas del desierto (el centinela de piedra): también siempre, por su JSON de generación
+        com.lucarita.yonga.modulos.criaturas.AparicionCriaturas.registrar(modEventBus);
+        com.lucarita.yonga.modulos.criaturas.bobodo.HallazgoModifier.registrar(modEventBus);
+        // Las estatuas del desierto (el centinela de arenisca): también siempre, por su JSON de generación
         EstatuaCentinela.registrar(modEventBus);
         // Las semillas de tabaco al romper hierba: también siempre (su JSON siempre está); solo actúa con el módulo
         SemillasTabacoModifier.registrar(modEventBus);
+        // Las ruinas y mazmorras de los jefes: también siempre (sus JSON de generación las nombran)
+        com.lucarita.yonga.modulos.fe.mazmorras.Mazmorras.registrar(modEventBus);
 
         // 3. Módulos: solo se registran si están activados
         if (Modulo.ARMAS.activo()) {
@@ -77,6 +81,9 @@ public class YongaMain
         }
         if (Modulo.TABACO.activo()) {
             ModuloTabaco.registrar(modEventBus);
+        }
+        if (Modulo.CRIATURAS.activo()) {
+            com.lucarita.yonga.modulos.criaturas.ModuloCriaturas.registrar(modEventBus);
         }
         if (Modulo.HABITANTES.activo()) {
             ModuloHabitantes.registrar(modEventBus);

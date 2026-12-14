@@ -43,6 +43,8 @@ public class CapaMedallon extends RenderLayer<AbstractClientPlayer, PlayerModel<
         }
     }
 
+    private static final ResourceLocation RELICARIO = new ResourceLocation(YongaMain.MOD_ID, "textures/entity/relicario.png");
+
     private final ModelPart pin;
 
     public CapaMedallon(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> padre, EntityModelSet modelos) {
@@ -65,13 +67,18 @@ public class CapaMedallon extends RenderLayer<AbstractClientPlayer, PlayerModel<
     public void render(PoseStack pose, MultiBufferSource buffers, int luz, AbstractClientPlayer jugador,
                        float limbSwing, float limbSwingAmount, float parcial, float edad, float giroCabeza, float inclinacionCabeza) {
         ItemStack enLaCara = CaraCliente.obtener(jugador.getId());
-        if (!(enLaCara.getItem() instanceof MedallonItem medallon)) {
+        ResourceLocation textura;
+        if (enLaCara.getItem() instanceof MedallonItem medallon) {
+            textura = TEXTURAS.get(medallon.medallon());
+        } else if (enLaCara.getItem() instanceof com.lucarita.yonga.modulos.roles.oficios.Relicario.Objeto) {
+            textura = RELICARIO;    // el relicario se lleva igual, como un pin en el pecho
+        } else {
             return;
         }
         pose.pushPose();
         // Enganchado al cuerpo: se mueve con él (al agacharse, etc.)
         getParentModel().body.translateAndRotate(pose);
-        VertexConsumer vertices = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURAS.get(medallon.medallon())));
+        VertexConsumer vertices = buffers.getBuffer(RenderType.entityCutoutNoCull(textura));
         pin.render(pose, vertices, luz, OverlayTexture.NO_OVERLAY);
         pose.popPose();
     }

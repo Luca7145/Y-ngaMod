@@ -144,16 +144,42 @@ public final class Gustos {
                     net.minecraft.network.chat.Component.translatable("yonga.regalo.rol"));
             return;
         }
+        // El anillo: regalárselo es pedirle matrimonio (no se lo queda si dice que no)
+        if (mano.is(ModuloHabitantes.ANILLO.get())) {
+            com.lucarita.yonga.modulos.habitantes.familia.Amor.pedirMano(j, h);
+            return;
+        }
         int valor = valorar(h, mano);
         String nombre = mano.getHoverName().getString();
-        if (!j.getAbilities().instabuild) mano.shrink(1);
         var r = h.recuerdo(j);
         long dia = h.level().getDayTime() / 24000L;
         if (r.diaRegalos != dia) {
             r.diaRegalos = dia;
             r.regalosHoy = 0;
+            r.regaladoHoy.clear();
+            r.repetidosHoy = 0;
         }
-        int[] cambios = {-10, -4, 3, 7, 12};
+        // Cada cosa, una vez al día: lo repetido no lo acepta, y si insistes acabas siendo un pesado
+        String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(mano.getItem()));
+        if (!r.regaladoHoy.add(id)) {
+            r.repetidosHoy++;
+            if (r.repetidosHoy >= 2) {
+                r.cambiarOpinion(-3 * (r.repetidosHoy - 1));
+                if (r.repetidosHoy == 3 && !r.notas.contains("pesado")) {
+                    r.notas = (r.notas + " Es un pesado: no para de darme lo mismo una y otra vez.").strip();
+                }
+                if (h.level() instanceof net.minecraft.server.level.ServerLevel nivel) {
+                    nivel.sendParticles(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, h.getX(),
+                            h.getY() + h.getBbHeight() + 0.3, h.getZ(), 2, 0.3, 0.2, 0.3, 0.0);
+                }
+            }
+            com.lucarita.yonga.modulos.habitantes.ia.Conversaciones.reaccion(j, h, "*Le vuelves a ofrecer: " + nombre + "*",
+                    net.minecraft.network.chat.Component.translatable((r.repetidosHoy >= 2 ? "yonga.regalo.r.pesado." : "yonga.regalo.r.repetido.")
+                            + h.getRandom().nextInt(3)));
+            return;
+        }
+        if (!j.getAbilities().instabuild) mano.shrink(1);
+        int[] cambios = {-8, -3, 4, 9, 15};
         int cambio = cambios[valor + 2];
         if (cambio > 0) cambio = h.ajustarOpinion(Math.max(1, Math.round(cambio / (1.0f + r.regalosHoy))));
         r.regalosHoy++;

@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 /**
- * El centinela de piedra, con la cara de la calabaza iluminada por dentro. Al morir no se cae de lado como los
+ * El centinela de arenisca, con la cara de la calabaza iluminada por dentro. Al morir no se cae de lado como los
  * demás mobs: se queda de pie, congelado, y parpadea en blanco cada vez más rápido (como un creeper) hasta
  * que explota.
  */

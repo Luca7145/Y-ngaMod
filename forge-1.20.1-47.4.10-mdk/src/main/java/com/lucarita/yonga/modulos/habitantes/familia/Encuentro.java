@@ -33,8 +33,8 @@ import java.util.UUID;
  *      derecho en la cama.
  *   2. Quien va encima llega: el habitante va andando; el jugador hace clic derecho en la cama.
  *   3. Fundido a negro unos segundos para los jugadores (el habitante, en ropa interior); luego se levantan.
- * Abajo va la mujer; si son del mismo sexo (o no se sabe), a suertes. Entre dos jugadores: uno se lo propone al otro
- * (agachado + clic derecho) y el otro acepta igual.
+ * Abajo va la mujer; si son del mismo sexo (o no se sabe), a suertes. Entre dos jugadores: uno se lo pide al otro
+ * desde el menú de la tecla de hablar (EntreJugadores) y el otro acepta en el chat.
  * Después: tiempo de espera de un día de juego y, si son de distinto sexo, muy probable embarazo (ver Amor.despues).
  */
 public final class Encuentro {
@@ -136,7 +136,7 @@ public final class Encuentro {
                 new com.lucarita.yonga.modulos.habitantes.red.RelacionPacket(h.getId(), -2, 0));
     }
 
-    /** Agachado + clic derecho sobre otro jugador: se lo propones; si él ya te lo había propuesto, aceptas. */
+    /** Clic derecho sobre el habitante que te espera acostado (entre jugadores, todo va por el menú: EntreJugadores). */
     public static void alInteractuarJugador(PlayerInteractEvent.EntityInteract evento) {
         // Clic derecho sobre el habitante que te espera acostado: como hacerlo en la cama
         if (evento.getEntity() instanceof ServerPlayer yo && evento.getTarget() instanceof Habitante h && h.isSleeping()) {
@@ -150,39 +150,31 @@ public final class Encuentro {
                 }
             }
         }
-        if (!(evento.getEntity() instanceof ServerPlayer j) || !(evento.getTarget() instanceof ServerPlayer otro)
-                || !j.isShiftKeyDown() || evento.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND
-                || !Amor.activo() || !j.getMainHandItem().isEmpty()) return;
-        evento.setCanceled(true);
-        evento.setCancellationResult(InteractionResult.SUCCESS);
-        ServerLevel nivel = j.serverLevel();
+    }
+
+    /**
+     * Dos jugadores han quedado para pasar la noche (uno lo pidió desde el menú de la tecla de hablar y el otro aceptó):
+     * quien va abajo se acuesta en una cama; el otro llega después (ver alClicCama).
+     */
+    public static void entreJugadores(ServerLevel nivel, ServerPlayer j, ServerPlayer otro) {
         Familias f = Familias.de(nivel.getServer());
         long ahora = nivel.getGameTime();
         if (f.parientes(j.getUUID(), otro.getUUID())) return;
         if (ocupado(j.getUUID()) || ocupado(otro.getUUID())) return;
         if (ahora - ULTIMA_PAREJA.getOrDefault(clave(j.getUUID(), otro.getUUID()), -1_000_000L) < Amor.ESPERA_NOCHE) {
             j.displayClientMessage(Component.translatable("yonga.encuentro.cansados"), true);
+            otro.displayClientMessage(Component.translatable("yonga.encuentro.cansados"), true);
             return;
         }
-        Long hasta = PROPUESTAS_HASTA.get(otro.getUUID());
-        if (j.getUUID().equals(PROPUESTAS.get(otro.getUUID())) && hasta != null && hasta >= ahora) {
-            PROPUESTAS.remove(otro.getUUID());
-            PROPUESTAS_HASTA.remove(otro.getUUID());
-            f.apuntar(j.getUUID(), j.getGameProfile().getName(), f.persona(j.getUUID()).mujer, true);
-            f.apuntar(otro.getUUID(), otro.getGameProfile().getName(), f.persona(otro.getUUID()).mujer, true);
-            boolean yoAbajo = primeroAbajo(nivel, f.persona(j.getUUID()), f.persona(otro.getUUID()));
-            ServerPlayer abajo = yoAbajo ? j : otro, arriba = yoAbajo ? otro : j;
-            E e = new E(nivel, abajo.getUUID(), arriba.getUUID(), null);
-            e.fase = Fase.ESPERA_ABAJO;
-            ACTIVOS.add(e);
-            abajo.displayClientMessage(Component.translatable("yonga.encuentro.tumbate"), true);
-            arriba.displayClientMessage(Component.translatable("yonga.encuentro.espera_que_se_tumbe"), true);
-            return;
-        }
-        PROPUESTAS.put(j.getUUID(), otro.getUUID());
-        PROPUESTAS_HASTA.put(j.getUUID(), ahora + 20 * 30);
-        otro.sendSystemMessage(Component.translatable("yonga.encuentro.propone", j.getDisplayName()));
-        j.displayClientMessage(Component.translatable("yonga.encuentro.propuesto", otro.getDisplayName()), true);
+        f.apuntar(j.getUUID(), j.getGameProfile().getName(), f.persona(j.getUUID()).mujer, true);
+        f.apuntar(otro.getUUID(), otro.getGameProfile().getName(), f.persona(otro.getUUID()).mujer, true);
+        boolean yoAbajo = primeroAbajo(nivel, f.persona(j.getUUID()), f.persona(otro.getUUID()));
+        ServerPlayer abajo = yoAbajo ? j : otro, arriba = yoAbajo ? otro : j;
+        E e = new E(nivel, abajo.getUUID(), arriba.getUUID(), null);
+        e.fase = Fase.ESPERA_ABAJO;
+        ACTIVOS.add(e);
+        abajo.displayClientMessage(Component.translatable("yonga.encuentro.tumbate"), true);
+        arriba.displayClientMessage(Component.translatable("yonga.encuentro.espera_que_se_tumbe"), true);
     }
 
     // =====================================================================================================

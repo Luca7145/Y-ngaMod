@@ -1,0 +1,9 @@
+{
+  "type": "yonga:ruinas_jefe",
+  "biomes": "#yonga:tiene_ruinas_zor",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "jefe": "zor",
+  "mazmorra": false
+}

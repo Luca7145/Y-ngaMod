@@ -40,7 +40,7 @@ import org.jetbrains.annotations.Nullable;
  * Las estatuas del desierto: dos bloques de arenisca con una calabaza tallada encima, como un gólem a medio hacer.
  * La mayoría son solo eso, bloques. Pero una de cada PROB_DE_VERDAD tiene una calabaza "trampa" (igual a la
  * vista): si se acerca alguien a quien el centinela atacaría, la estatua explota (hace daño, pero no rompe
- * nada), desaparece y en su sitio despierta el centinela de piedra.
+ * nada), desaparece y en su sitio despierta el centinela de arenisca.
  *
  * La generación (el "feature") se registra siempre, porque su JSON siempre está; si el módulo de fe está
  * desactivado, solo pone estatuas normales.

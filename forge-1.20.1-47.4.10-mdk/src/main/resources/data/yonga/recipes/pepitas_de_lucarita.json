@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "yonga:lucarita"
+    }
+  ],
+  "result": {
+    "item": "yonga:pepita_lucarita",
+    "count": 9
+  }
+}

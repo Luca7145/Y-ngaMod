@@ -62,9 +62,11 @@ public class PasearGoal extends Goal {
         return habitante.esHolgazan() ? 0.4 : 0.5;
     }
 
-    /** Un sitio al azar de la aldea (cerca de la campana), o cerca de donde está si no tiene aldea. */
+    /** Un sitio al azar de la aldea (cerca de la campana); sin aldea, cerca de su cama o de donde está. */
     private Vec3 sitioNuevo() {
-        BlockPos centro = habitante.aldea() != null ? habitante.aldea() : habitante.blockPosition();
+        // En su aldea, por la aldea; sin aldea (en la base de un jugador), alrededor de su casa (su cama)
+        BlockPos centro = habitante.aldea() != null ? habitante.aldea()
+                : habitante.cama() != null ? habitante.cama() : habitante.blockPosition();
         int radio = habitante.etapa() == 1 ? 16 : 28;
         var azar = habitante.getRandom();
         return Vec3.atBottomCenterOf(centro).add(azar.nextInt(radio * 2 + 1) - radio, 0, azar.nextInt(radio * 2 + 1) - radio);

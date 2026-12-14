@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "yonga:cementerio_rey",
+      "weight": 3
+    },
+    {
+      "structure": "yonga:cripta_rey",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 12,
+    "salt": 41927351
+  }
+}

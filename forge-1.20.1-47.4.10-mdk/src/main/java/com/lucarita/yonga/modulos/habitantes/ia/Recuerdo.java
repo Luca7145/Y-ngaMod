@@ -32,6 +32,9 @@ public class Recuerdo {
     /** Regalos que le ha hecho hoy (no se guarda): cuantos más, menos ilusión hace cada uno. */
     public int regalosHoy;
     public long diaRegalos = -1;
+    /** Lo que ya le ha regalado hoy (cada cosa, una vez al día) y cuántas veces ha insistido con lo repetido. */
+    public final java.util.Set<String> regaladoHoy = new java.util.HashSet<>();
+    public int repetidosHoy;
     public long diaAbusos = -1;
     /** Frases: "j:" del jugador, "h:" del habitante. */
     public final Deque<String> frases = new ArrayDeque<>();

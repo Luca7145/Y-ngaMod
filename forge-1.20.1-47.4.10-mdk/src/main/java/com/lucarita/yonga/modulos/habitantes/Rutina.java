@@ -4,11 +4,16 @@ import net.minecraft.world.level.Level;
 
 /**
  * El horario de un habitante (hora del día de Minecraft: 0 = 6:00, 6000 = 12:00, 12000 = 18:00, 18000 = 0:00):
- *   6:00 - 8:00    se levanta y pasea
- *   8:00 - 15:00   trabaja en su puesto (TrabajarGoal)
- *   15:00 - 17:30  charla con los vecinos en la plaza, junto a la campana (CharlaGoal)
- *   17:30 - 18:00  vuelve a casa
- *   18:00 - 6:20   duerme en su cama (DormirGoal); los guardias no: hacen la guardia de noche
+ *
+ *   6:00 - 7:00    en casa: se levanta y anda por casa (CasaGoal)
+ *   7:00 - 13:00   trabaja en su puesto (TrabajarGoal); los niños y los parados pasean (PasearGoal)
+ *   13:00 - 14:00  vuelve a casa a comer (CasaGoal)
+ *   14:00 - 16:30  trabaja otra vez
+ *   16:30 - 19:00  tarde libre: la plaza, junto a la campana, o la taberna (los mayores, unos días sí y otros no)
+ *                  (CharlaGoal)
+ *   19:00 - 22:00  en casa: enciende las luces (velas, lámparas, braseros, la hoguera…), se sienta en las sillas y
+ *                  los sofás y anda por casa (CasaGoal)
+ *   22:00 - 6:00   duerme en su cama (DormirGoal); al acostarse apaga las luces. Los guardias no: hacen la guardia.
  */
 public final class Rutina {
 
@@ -20,21 +25,34 @@ public final class Rutina {
 
     public static boolean trabajo(Level nivel) {
         long h = hora(nivel);
-        return h >= 2000 && h < 9000;
+        return (h >= 1000 && h < 7000) || (h >= 8000 && h < 10500);
     }
 
+    /** Tarde libre: plaza o taberna. */
     public static boolean charla(Level nivel) {
         long h = hora(nivel);
-        return h >= 9000 && h < 11500;
+        return h >= 10500 && h < 13000;
     }
 
-    public static boolean vueltaACasa(Level nivel) {
+    /** En casa: al levantarse, a la hora de comer y por la noche antes de acostarse. */
+    public static boolean casa(Level nivel) {
         long h = hora(nivel);
-        return h >= 11500 && h < 12000;
+        return h < 1000 || (h >= 7000 && h < 8000) || (h >= 13000 && h < 16000);
     }
 
+    /** La parte de la noche en casa (antes de dormir): es cuando se encienden las luces. */
+    public static boolean nocheEnCasa(Level nivel) {
+        long h = hora(nivel);
+        return h >= 13000 && h < 16000;
+    }
+
+    /** Hora de dormir. */
     public static boolean noche(Level nivel) {
-        long h = hora(nivel);
-        return h >= 12000 || h < 330;
+        return hora(nivel) >= 16000;
+    }
+
+    /** (Antes era la media hora de volver a casa; ahora lo hace CasaGoal.) */
+    public static boolean vueltaACasa(Level nivel) {
+        return false;
     }
 }

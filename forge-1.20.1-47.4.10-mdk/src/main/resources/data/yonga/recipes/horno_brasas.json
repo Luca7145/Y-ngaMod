@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "yonga:modulo_activo",
+      "modulo": "fe"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PCP",
+    "PHP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:polished_blackstone_bricks"
+    },
+    "C": {
+      "item": "yonga:corazon_brasas"
+    },
+    "H": {
+      "item": "minecraft:blast_furnace"
+    }
+  },
+  "result": {
+    "item": "yonga:horno_brasas"
+  }
+}

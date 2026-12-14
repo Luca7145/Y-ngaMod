@@ -23,8 +23,8 @@ public class Asiento extends Entity {
         this.noPhysics = true;
     }
 
-    /** Sienta al jugador en el mueble (si no hay ya alguien). */
-    static boolean sentar(Level nivel, BlockPos pos, BlockState estado, double altura, Player jugador) {
+    /** Sienta al jugador (o a un habitante) en el mueble (si no hay ya alguien). */
+    static boolean sentar(Level nivel, BlockPos pos, BlockState estado, double altura, net.minecraft.world.entity.LivingEntity jugador) {
         if (!nivel.getEntitiesOfClass(Asiento.class, new net.minecraft.world.phys.AABB(pos)).isEmpty()) {
             return false;
         }
@@ -36,6 +36,7 @@ public class Asiento extends Entity {
         jugador.startRiding(asiento);
         jugador.setYRot(giro);
         jugador.setYHeadRot(giro);
+        jugador.yBodyRot = giro;
         return true;
     }
 

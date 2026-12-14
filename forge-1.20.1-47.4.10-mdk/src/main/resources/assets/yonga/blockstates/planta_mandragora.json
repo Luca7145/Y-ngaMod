@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "age=0,enfadada=false": {
+      "model": "yonga:block/mandragora_0"
+    },
+    "age=0,enfadada=true": {
+      "model": "yonga:block/mandragora_0"
+    },
+    "age=1,enfadada=false": {
+      "model": "yonga:block/mandragora_1"
+    },
+    "age=1,enfadada=true": {
+      "model": "yonga:block/mandragora_1"
+    },
+    "age=2,enfadada=false": {
+      "model": "yonga:block/mandragora_2"
+    },
+    "age=2,enfadada=true": {
+      "model": "yonga:block/mandragora_enfado"
+    }
+  }
+}

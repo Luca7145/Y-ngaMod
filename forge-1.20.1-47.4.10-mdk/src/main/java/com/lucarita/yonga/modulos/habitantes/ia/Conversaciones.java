@@ -504,6 +504,23 @@ public final class Conversaciones {
     }
 
     /** Las acciones que la IA quiere hacer, con los límites que pone la opinión. */
+    private static final java.util.regex.Pattern PIDE_SALIR = java.util.regex.Pattern.compile(
+            "(salir|novi[oa]|pareja|relaci[oó]n|enamor|me gustas|te quiero|quieres (estar|ser|venir) conmigo|juntos|be my|date|girlfriend|boyfriend)",
+            java.util.regex.Pattern.CASE_INSENSITIVE | java.util.regex.Pattern.UNICODE_CASE);
+    private static final java.util.regex.Pattern PIDE_ROMPER = java.util.regex.Pattern.compile(
+            "(romper|dejarlo|dejarte|te dejo|se acab|terminar|terminamos|separ|divorci|break up|it'?s over)",
+            java.util.regex.Pattern.CASE_INSENSITIVE | java.util.regex.Pattern.UNICODE_CASE);
+
+    /** Lo último que dijo el jugador en esta conversación ("" si nada). */
+    private static String ultimoDicho(Recuerdo r) {
+        java.util.Iterator<String> it = r.frases.descendingIterator();
+        while (it.hasNext()) {
+            String f = it.next();
+            if (f.startsWith("j:")) return f.substring(2);
+        }
+        return "";
+    }
+
     private static void cumplir(ServerPlayer jugador, Habitante habitante, Recuerdo recuerdo, String accion, int producto) {
         switch (accion) {
             case "regalo" -> {
@@ -523,8 +540,12 @@ public final class Conversaciones {
                 habitante.seguir(jugador);
                 aviso(jugador, habitante, Component.translatable("yonga.habla.sigue", habitante.nombrePara(jugador)));
             }
-            case "noviazgo", "romper", "intimidad", "casarse", "adoptar" ->
-                    com.lucarita.yonga.modulos.habitantes.familia.Amor.accion(jugador, habitante, recuerdo, accion);
+            case "noviazgo", "romper", "intimidad", "casarse", "adoptar" -> {
+                // La IA solo puede hacerse novia o romper si el jugador lo ha planteado de verdad (y no por un malentendido)
+                if (accion.equals("noviazgo") && !PIDE_SALIR.matcher(ultimoDicho(recuerdo)).find()) return;
+                if (accion.equals("romper") && !PIDE_ROMPER.matcher(ultimoDicho(recuerdo)).find()) return;
+                com.lucarita.yonga.modulos.habitantes.familia.Amor.accion(jugador, habitante, recuerdo, accion);
+            }
             case "quedarse" -> {
                 if (habitante.etapa() == 0 || recuerdo.opinion < 15) return;
                 habitante.quedarseQuieto(habitante.blockPosition());
@@ -560,15 +581,15 @@ public final class Conversaciones {
     }
 
     /** ¿Habla de comprar, vender o precios? Solo entonces se le recuerda su lista de venta (si no, habla de otras cosas). */
+    /** ¿Habla de comprar o vender? (solo palabras claras: "tienes" u "oro" salen en cualquier charla) */
+    private static final java.util.regex.Pattern TIENDA = java.util.regex.Pattern.compile(
+            "\\b(vend|compr|precio|cu[aá]nto (cuesta|vale|cobras|pides|es)|monedas?\\b|tienda|caro\\b|baratos?\\b|"
+                    + "comerci|negocio|mercanc|a la venta|qu[eé] (vendes|tienes a la venta|ofreces)|buy|sell|price|how much|shop|trade)",
+            java.util.regex.Pattern.CASE_INSENSITIVE | java.util.regex.Pattern.UNICODE_CASE);
+
     static boolean hablaDeTienda(String texto) {
         if (pareceRegateo(texto)) return true;
-        String t = texto.toLowerCase();
-        for (String clave : new String[]{"vend", "compr", "precio", "cuest", "cuánto", "cuanto", "moneda", "oro", "tienda",
-                "ofrec", "caro", "trato", "pagar", "pago", "tienes", "comerci", "negocio", "buy", "sell", "price", "cost",
-                "how much", "shop", "trade"}) {
-            if (t.contains(clave)) return true;
-        }
-        return false;
+        return TIENDA.matcher(texto).find();
     }
 
     /** ¿Pregunta por encargos, misiones, trabajos o tareas? (al tabernero) */

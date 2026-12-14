@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 /**
- * Modelo del centinela de piedra: un gólem macizo de arenisca (casi 3 bloques) con una calabaza tallada por
+ * Modelo del centinela de arenisca: un gólem macizo de arenisca (casi 3 bloques) con una calabaza tallada por
  * cabeza, brazos de dos piezas con puños grandes y piernas gruesas. Textura de 128x128
  * (herramientas/dibujar_centinela.py); la cara de la calabaza brilla (capa de ojos).
  *

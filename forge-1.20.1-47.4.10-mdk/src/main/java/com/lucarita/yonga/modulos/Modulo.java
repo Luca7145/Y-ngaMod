@@ -20,7 +20,8 @@ public enum Modulo {
     FE("fe"),
     ROLES("roles"),
     TABACO("tabaco"),
-    HABITANTES("habitantes");
+    HABITANTES("habitantes"),
+    CRIATURAS("criaturas");
 
     private final String id;
 

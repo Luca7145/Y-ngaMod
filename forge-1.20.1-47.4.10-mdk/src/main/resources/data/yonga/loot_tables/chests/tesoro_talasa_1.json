@@ -1,0 +1,323 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:apple",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:baked_potato",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_cod",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pumpkin_pie",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:kelp",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ink_sac",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:prismarine_shard",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:prismarine_crystals",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:nautilus_shell",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:scute",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "enchantments": [
+                "minecraft:bane_of_arthropods",
+                "minecraft:smite",
+                "minecraft:knockback",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:blast_protection",
+                "minecraft:feather_falling",
+                "minecraft:respiration",
+                "minecraft:aqua_affinity",
+                "minecraft:punch",
+                "minecraft:lure",
+                "minecraft:luck_of_the_sea",
+                "minecraft:impaling",
+                "minecraft:binding_curse",
+                "minecraft:vanishing_curse",
+                "minecraft:protection",
+                "minecraft:sharpness",
+                "minecraft:power",
+                "minecraft:efficiency",
+                "minecraft:unbreaking",
+                "minecraft:thorns",
+                "minecraft:depth_strider",
+                "minecraft:fire_aspect",
+                "minecraft:flame",
+                "minecraft:quick_charge",
+                "minecraft:piercing",
+                "minecraft:multishot",
+                "minecraft:loyalty",
+                "minecraft:riptide"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "minecraft:music_discs",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "yonga:pepita_lucarita",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "name": "cronica",
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas de la Marea, I\",author:\"El farero de Punta Gris\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DE LA MAREA\\\\n\\\\nVolumen primero:\\\\nEl faro de Punta Gris\"}','{\"text\": \"Fui farero en Punta Gris durante treinta inviernos. Desde el faro lo he visto casi todo: barcos que llegan, barcos que no vuelven y, una sola vez, a Tálasa. Esta es la historia de Nela, la que la llamó.\"}','{\"text\": \"Antes de la guerra, Tálasa llevaba el pulso del mar. Subía y bajaba con las mareas, y su respiración era el oleaje. Los pescadores la llamaban «la Madre Honda» y le dejaban la primera pesca del año.\"}','{\"text\": \"Cuando los regentes juraron lealtad al Anverso de Dios, Tálasa juró con ellos. El agua se le volvió negra por dentro y, desde entonces, en Punta Gris la llaman la Marea Negra.\"}','{\"text\": \"Ahora el mar ya no respira: se agita a ratos, sin orden. Hay mareas que no bajan en tres días. El padre de Nela salió a faenar una mañana tranquila y no volvió.\"}','{\"text\": \"Nela buceaba mejor que nadie en la costa. Una noche subió al faro y me dijo que iba a bajar a buscar a Tálasa.\"}','{\"text\": \"—No la vas a encontrar en la orilla —le avisé—. Tálasa no sube a los charcos. Vive donde el agua te cubre diez veces o más, y necesita mar abierto alrededor para moverse.\"}','{\"text\": \"—¿Y en un lago? —preguntó.\\\\n—En un lago grande, si es hondo de verdad, quizá. Pero mejor en el mar. Allá abajo es su casa, y es allí donde tendrás que pelear.\"}','{\"text\": \"Le conté lo que decían los pocos ahogados que volvieron: cerca de Tálasa se respira bajo el agua y se nada como un pez. Pero, si intentas salir, ella no te deja marchar.\\\\n\\\\n(Continúa en el volumen segundo).\"}']}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas de la Marea, II\",author:\"El farero de Punta Gris\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DE LA MAREA\\\\n\\\\nVolumen segundo:\\\\nLos templos ahogados\"}','{\"text\": \"En el fondo del mar hay templos que no levantó ningún hombre. Son enormes, de piedra verde, y los guardan peces de un solo ojo que disparan rayos a quien se acerca.\"}','{\"text\": \"—Los levantaron para ella —me dijo Nela al volver de su primera inmersión—. Para los días en que todavía era la Madre Honda.\"}','{\"text\": \"Me trajo un trozo de aquella piedra. Había dos clases: una clara, del color del agua en la orilla, y otra oscura, casi negra, como el mar a medianoche. Nela solo quería la oscura.\"}','{\"text\": \"—La clara es para las paredes —me explicó—. La oscura es para el suelo que ella pisa. En el templo, el suelo del altar es todo de esa.\"}','{\"text\": \"Tardó un mes en sacar suficiente sin que los guardianes la mataran. Bajó la piedra oscura a una hondonada del fondo, lejos de la costa, y la asentó en un cuadrado de tres por tres.\"}','{\"text\": \"—¿Y si sube el temporal y te la lleva? —le pregunté.\\\\n—No le hará falta. Cuando Tálasa suba, se lo llevará todo ella.\\\\n\\\\n(Continúa en el volumen tercero).\"}']}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas de la Marea, III\",author:\"El farero de Punta Gris\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DE LA MAREA\\\\n\\\\nVolumen tercero:\\\\nLuz para el fondo\"}','{\"text\": \"Allí abajo no arde nada. Ni antorchas ni velas: el agua las apaga al instante. Nela lo sabía, pero aun así me pidió luz para el altar.\"}','{\"text\": \"—La Madre Honda no ve como nosotros —me explicó—. Ve las luces. Y, desde lo hondo, solo reconoce las suyas.\"}','{\"text\": \"Las suyas eran las de los templos: linternas que brillan bajo el agua sin fuego y no se apagan nunca. Nela arrancó cuatro de los muros, una por una, con los guardianes a su espalda.\"}','{\"text\": \"Las puso en las cuatro esquinas de la piedra oscura. Le pregunté si no quería poner más, en los lados, para que se viera mejor.\"}','{\"text\": \"—Los lados se quedan con agua y nada más —me contestó—. Ella entra y sale por ahí. Si los tapas, no encuentra el camino.\"}','{\"text\": \"—¿Y el centro?\\\\n—El centro es para su corazón.\\\\n\\\\n(Continúa en el volumen cuarto).\"}']}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas de la Marea, IV\",author:\"El farero de Punta Gris\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DE LA MAREA\\\\n\\\\nVolumen cuarto:\\\\nEl corazón del mar\"}','{\"text\": \"Hay una cosa que el mar da muy pocas veces: un corazón, una perla azul que late como si estuviera viva. Nela encontró uno en el cofre de un barco hundido, abrazado por el esqueleto de un capitán.\"}','{\"text\": \"Lo envolvió en conchas de nautilo que fue recogiendo durante meses entre los naufragios. Cuando terminó, el corazón quedó dentro de una jaula de conchas que respiraba agua.\"}','{\"text\": \"—Esto es lo que mantenía el pulso del mar —me dijo—. Si se lo devuelvo, tendrá que venir a buscarlo.\"}','{\"text\": \"Bajó al amanecer. Con las cuatro luces encendidas sobre la piedra oscura, puso el corazón en el centro. Fue lo último que puso. Desde el faro vi cómo el mar se volvía negro en un círculo enorme.\"}','{\"text\": \"Lo que sigue me lo contó ella. Tálasa subió de las profundidades: un pulpo inmenso, hecho de agua negra, con seis brazos larguísimos. El altar había desaparecido.\"}','{\"text\": \"La cabeza no sentía nada mientras le quedara un brazo entero. Nela tuvo que cortarlos uno a uno, y volvían a crecer al rato. Solo cuando cayeron los seis, la cabeza quedó al descubierto unos instantes.\"}','{\"text\": \"Cuando Tálasa la agarró con un brazo y la arrastró hacia su boca, Nela cortó ese brazo y quedó libre. Cuando giró sobre sí misma para atraerla, nadó contra la corriente.\"}','{\"text\": \"Ya herida, Tálasa soltó una nube de tinta que dejaba ciego a quien la tocaba y un banco de crías que mordían. Nela intentó salir a respirar, y un brazo la volvió a hundir.\"}','{\"text\": \"Nela volvió a la playa al día siguiente, sola, con el pelo blanco. Nunca me dijo cómo acabó. Pero esa noche, por primera vez en años, la marea bajó a su hora.\\\\n\\\\n— Fin de las Crónicas de la Marea.\"}']}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

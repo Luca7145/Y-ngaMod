@@ -30,6 +30,26 @@ public interface MobFe {
         return objetivo instanceof Player jugador && ataca(esOscuro(), esSuperior(), FeDatos.obtenerNivel(jugador));
     }
 
+    /**
+     * El lado de fe de cualquier entidad: el de los mobs de fe y también el de los jefes de Minecraft, que son jefes de
+     * fe: el WITHER es oscuro y la DRAGONA DEL END, luminosa. TRUE = oscuro, FALSE = luminoso, null = no es de fe.
+     */
+    @org.jetbrains.annotations.Nullable
+    static Boolean lado(net.minecraft.world.entity.Entity e) {
+        if (e instanceof net.minecraft.world.entity.boss.EnderDragonPart parte) e = parte.parentMob;
+        if (e instanceof MobFe fe) return fe.esOscuro();
+        if (e instanceof net.minecraft.world.entity.boss.wither.WitherBoss) return Boolean.TRUE;
+        if (e instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon) return Boolean.FALSE;
+        return null;
+    }
+
+    /** ¿Es un jefe de fe? (los nuestros, el Wither y la dragona) */
+    static boolean esJefe(net.minecraft.world.entity.Entity e) {
+        if (e instanceof net.minecraft.world.entity.boss.EnderDragonPart parte) e = parte.parentMob;
+        return e instanceof Jefe || e instanceof net.minecraft.world.entity.boss.wither.WitherBoss
+                || e instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+    }
+
     static boolean ataca(boolean oscuro, boolean superior, int nivel) {
         if (oscuro) {
             return superior ? nivel > RangoFe.BLASFEMO.hasta() : nivel >= RangoFe.ATEO.desde();

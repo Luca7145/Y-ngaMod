@@ -36,7 +36,8 @@ import java.util.EnumSet;
  * Enano (luminoso, amarillo) y enano oscuro (rojo): un bloque con patitas y bracitos que brilla.
  * Son seres inferiores. Andan lentito, pero cuando ven a alguien a quien atacar (ver MobFe) se preparan
  * un segundo y salen disparados a embestirle, como las cabras: poco daño, pero lo mandan lejos.
- * Aparecen un poco en cualquier sitio, casi siempre solos.
+ * Aparecen un poco en cualquier sitio, casi siempre solos, y más en las cuevas (son mineros). Al morir sueltan
+ * pepitas: de hierro a menudo, de oro menos y de lucarita muy de vez en cuando.
  */
 public class Enano extends PathfinderMob implements MobFe {
 
@@ -271,7 +272,12 @@ public class Enano extends PathfinderMob implements MobFe {
     /** Sobre cualquier suelo sólido, a cualquier hora y en cualquier sitio, pero poco (1 de cada 3 intentos). */
     public static boolean puedeAparecer(EntityType<? extends Enano> tipo, LevelAccessor nivel, MobSpawnType razon,
                                         BlockPos posicion, RandomSource azar) {
-        return razon != MobSpawnType.NATURAL || azar.nextInt(3) == 0;
+        if (razon != MobSpawnType.NATURAL) return true;
+        // En las cuevas (bajo tierra, sin ver el cielo) son más frecuentes: son mineros
+        if (posicion.getY() < nivel.getSeaLevel() - 4 && !nivel.canSeeSky(posicion)) {
+            return azar.nextInt(2) == 0 && nivel.getBlockState(posicion.below()).isSolidRender(nivel, posicion.below());
+        }
+        return azar.nextInt(3) == 0;
     }
 
     @Override

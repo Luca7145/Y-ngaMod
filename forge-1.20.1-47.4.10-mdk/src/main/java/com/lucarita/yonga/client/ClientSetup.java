@@ -99,8 +99,32 @@ public final class ClientSetup {
                 () -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, pantallaAnterior) -> new ModulosScreen(pantallaAnterior)));
     }
 
+    /** Modelos sueltos que no son de ningún bloque ni objeto (el cabezal de la torreta). */
+    @SubscribeEvent
+    public static void registrarModelosSueltos(net.minecraftforge.client.event.ModelEvent.RegisterAdditional event) {
+        if (Modulo.ROLES.activo()) {
+            event.register(com.lucarita.yonga.client.roles.TorretaRenderer.CABEZA);
+        }
+    }
+
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
+        if (Modulo.CRIATURAS.activo()) {
+            // las pociones de náusea tienen dibujo propio (modelos de pociones de vanilla con "overrides")
+            event.enqueueWork(() -> {
+                net.minecraft.client.renderer.item.ClampedItemPropertyFunction esNausea = (objeto, nivel, entidad, semilla) -> {
+                    var pocion = net.minecraft.world.item.alchemy.PotionUtils.getPotion(objeto);
+                    return pocion == com.lucarita.yonga.modulos.criaturas.ModuloCriaturas.NAUSEA.get()
+                            || pocion == com.lucarita.yonga.modulos.criaturas.ModuloCriaturas.NAUSEA_LARGA.get() ? 1f : 0f;
+                };
+                var clave = new net.minecraft.resources.ResourceLocation(com.lucarita.yonga.YongaMain.MOD_ID, "nausea");
+                for (var objeto : new net.minecraft.world.item.Item[]{net.minecraft.world.item.Items.POTION,
+                        net.minecraft.world.item.Items.SPLASH_POTION, net.minecraft.world.item.Items.LINGERING_POTION,
+                        net.minecraft.world.item.Items.TIPPED_ARROW}) {
+                    net.minecraft.client.renderer.item.ItemProperties.register(objeto, clave, esNausea);
+                }
+            });
+        }
         if (Modulo.TABACO.activo()) {
             event.enqueueWork(() -> {
                 // Cigarro y puro: 0 sin encender, 0.5 encendido, 1 gastado (modelos distintos)
@@ -112,6 +136,13 @@ public final class ClientSetup {
                         (stack, nivel, entidad, semilla) -> CajetillaItem.cigarros(stack) > 0 ? 1.0F : 0.0F);
                 MenuScreens.register(ModuloTabaco.MENU_CAJETILLA.get(), CajetillaScreen::new);
             });
+        }
+        if (Modulo.FE.activo()) {
+            event.enqueueWork(() ->
+                    // "yonga:soplando" = 1 mientras se sopla la cerbatana: el tubo, recto desde la boca hacia delante
+                    ItemProperties.register(ModuloFe.CERBATANA.get(), new ResourceLocation(YongaMain.MOD_ID, "soplando"),
+                            (stack, nivel, entidad, semilla) ->
+                                    entidad != null && entidad.isUsingItem() && entidad.getUseItem() == stack ? 1.0F : 0.0F));
         }
         if (Modulo.ROLES.activo()) {
             event.enqueueWork(() -> {
@@ -206,8 +237,35 @@ public final class ClientSetup {
         }
     }
 
+    /** Al recargar los recursos (F3+T), las criaturas vuelven a leer sus modelos y animaciones de Bedrock. */
+    @SubscribeEvent
+    public static void registrarRecargas(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
+        if (Modulo.CRIATURAS.activo()) {
+            event.registerReloadListener(com.lucarita.yonga.client.criaturas.ModeloBedrock.RECARGA);
+        }
+    }
+
     @SubscribeEvent
     public static void registrarRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        if (Modulo.CRIATURAS.activo()) {
+            event.registerEntityRenderer(com.lucarita.yonga.modulos.criaturas.ModuloCriaturas.PEQUEMICO.get(),
+                    com.lucarita.yonga.client.criaturas.CriaturaRenderer.de("pequemico", 0.4f));
+            event.registerEntityRenderer(com.lucarita.yonga.modulos.criaturas.ModuloCriaturas.FUNGIFAGO.get(),
+                    com.lucarita.yonga.client.criaturas.CriaturaRenderer.de("fungifago", 0.8f));
+            event.registerEntityRenderer(com.lucarita.yonga.modulos.criaturas.ModuloCriaturas.BOBODO.get(),
+                    com.lucarita.yonga.client.criaturas.CriaturaRenderer.de("bobodo", 0.7f));
+            event.registerEntityRenderer(com.lucarita.yonga.modulos.criaturas.ModuloCriaturas.BOBOLLUELO.get(),
+                    com.lucarita.yonga.client.criaturas.CriaturaRenderer.de("bobolluelo", 0.3f));
+            event.registerEntityRenderer(com.lucarita.yonga.modulos.criaturas.ModuloCriaturas.PINON_BOMBA.get(),
+                    net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+            event.registerEntityRenderer(com.lucarita.yonga.modulos.criaturas.ModuloCriaturas.SALTARINA.get(),
+                    com.lucarita.yonga.client.criaturas.CriaturaRenderer.de("saltarina", 1.0f));
+            // la animación de cargar el salto: solo la ve quien va montado (la carga no se manda al servidor)
+            com.lucarita.yonga.modulos.criaturas.Saltarina.CARGANDO_SALTO = e -> {
+                var jugador = net.minecraft.client.Minecraft.getInstance().player;
+                return jugador != null && jugador.getVehicle() == e && jugador.getJumpRidingScale() > 0;
+            };
+        }
         if (Modulo.HABITANTES.activo()) {
             event.registerEntityRenderer(ModuloHabitantes.HABITANTE.get(), HabitanteRenderer::new);
             event.registerEntityRenderer(com.lucarita.yonga.modulos.habitantes.muebles.Muebles.ASIENTO.get(),
@@ -220,6 +278,7 @@ public final class ClientSetup {
         }
         if (Modulo.FE.activo()) {
             event.registerEntityRenderer(ModuloFe.ORBE_FE.get(), OrbeFeRenderer::new);
+            event.registerBlockEntityRenderer(ModuloFe.EXHIBIDOR_ENTIDAD.get(), com.lucarita.yonga.client.fe.ExhibidorRenderer::new);
             event.registerEntityRenderer(ModuloFe.HADA.get(), HadaRenderer::hada);
             event.registerEntityRenderer(ModuloFe.HADA_OSCURA.get(), HadaRenderer::hadaOscura);
             event.registerEntityRenderer(ModuloFe.ENANO.get(), EnanoRenderer::enano);
@@ -228,12 +287,16 @@ public final class ClientSetup {
             event.registerEntityRenderer(ModuloFe.LEON_ARQUERO.get(), LeonRenderer::new);
             event.registerEntityRenderer(ModuloFe.LEON_ESPADACHIN.get(), LeonRenderer::new);
             event.registerEntityRenderer(ModuloFe.DUENDE.get(), DuendeRenderer::new);
+            event.registerEntityRenderer(ModuloFe.MUERDEOLAS.get(), com.lucarita.yonga.client.fe.MuerdeolasRenderer::new);
             event.registerEntityRenderer(ModuloFe.CENTINELA.get(), CentinelaRenderer::new);
             event.registerEntityRenderer(ModuloFe.GNOMO.get(), GnomoRenderer::new);
             event.registerEntityRenderer(ModuloFe.GARGOLA.get(), GargolaRenderer::new);
             event.registerEntityRenderer(ModuloFe.PEZ_DEL_VIENTO.get(), PezRenderer::new);
             event.registerEntityRenderer(ModuloFe.PEZ_ILUSION.get(), PezRenderer::new);
             event.registerEntityRenderer(ModuloFe.ZOR.get(), ZorRenderer::new);
+            event.registerEntityRenderer(ModuloFe.TALASA.get(), com.lucarita.yonga.client.fe.TalasaRenderer::new);
+            event.registerEntityRenderer(ModuloFe.ANVERSO.get(), com.lucarita.yonga.client.fe.AnversoRenderer::new);
+            event.registerEntityRenderer(ModuloFe.ESQUIRLA_CIELO.get(), com.lucarita.yonga.client.fe.EsquirlaCieloRenderer::new);
             event.registerEntityRenderer(ModuloFe.REY_ARENISCA.get(), ReyRenderer::new);
             event.registerEntityRenderer(ModuloFe.ENANO_MADRE.get(), EnanoRenderer::madre);
             event.registerEntityRenderer(ModuloFe.ENANO_MADRE_OSCURO.get(), EnanoRenderer::madreOscura);
@@ -244,6 +307,8 @@ public final class ClientSetup {
             event.registerEntityRenderer(ModuloRoles.NOTA_PROYECTIL.get(), NoopRenderer::new);
             event.registerEntityRenderer(ModuloRoles.INCENSARIO.get(), IncensarioRenderer::new);
             event.registerEntityRenderer(ModuloRoles.GARFIO_ENTIDAD.get(), GarfioRenderer::new);
+            event.registerEntityRenderer(ModuloRoles.AGUA_LANZADA.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+            event.registerBlockEntityRenderer(ModuloRoles.ENTIDAD_TORRETA.get(), com.lucarita.yonga.client.roles.TorretaRenderer::new);
         }
     }
 
@@ -263,18 +328,25 @@ public final class ClientSetup {
             event.registerLayerDefinition(ModeloAstado.CAPA, ModeloAstado::crearCapa);
             event.registerLayerDefinition(ModeloLeon.CAPA, ModeloLeon::crearCapa);
             event.registerLayerDefinition(ModeloDuende.CAPA, ModeloDuende::crearCapa);
+            event.registerLayerDefinition(com.lucarita.yonga.client.fe.ModeloMuerdeolas.CAPA, com.lucarita.yonga.client.fe.ModeloMuerdeolas::crearCapa);
             event.registerLayerDefinition(ModeloCentinela.CAPA, ModeloCentinela::crearCapa);
             event.registerLayerDefinition(ModeloGnomo.CAPA, ModeloGnomo::crearCapa);
             event.registerLayerDefinition(ModeloGargola.CAPA, ModeloGargola::crearCapa);
             event.registerLayerDefinition(ModeloPez.CAPA, ModeloPez::crearCapa);
             event.registerLayerDefinition(ModeloZor.CAPA, ModeloZor::crearCapa);
             event.registerLayerDefinition(ModeloZorTramo.CAPA, ModeloZorTramo::crearCapa);
+            event.registerLayerDefinition(com.lucarita.yonga.client.fe.ModeloTalasa.CAPA, com.lucarita.yonga.client.fe.ModeloTalasa::crearCapa);
+            event.registerLayerDefinition(com.lucarita.yonga.client.fe.ModeloAnverso.CARA, com.lucarita.yonga.client.fe.ModeloAnverso::crearCara);
+            event.registerLayerDefinition(com.lucarita.yonga.client.fe.ModeloAnverso.MANO, com.lucarita.yonga.client.fe.ModeloAnverso::crearMano);
+            event.registerLayerDefinition(com.lucarita.yonga.client.fe.ModeloTalasa.CAPA_TRAMO, com.lucarita.yonga.client.fe.ModeloTalasa.Tramo::crearCapa);
             event.registerLayerDefinition(ModeloRey.CAPA, ModeloRey::crearCapa);
+            event.registerLayerDefinition(com.lucarita.yonga.client.fe.CapaYelmoAstas.CAPA, com.lucarita.yonga.client.fe.CapaYelmoAstas::crearCapa);
         }
         if (Modulo.ROLES.activo()) {
             event.registerLayerDefinition(CapaParapente.CAPA, CapaParapente::crearCapa);
             event.registerLayerDefinition(CapaAntifaz.CAPA, CapaAntifaz::crearCapa);
             event.registerLayerDefinition(CapaSagrada.CAPA, CapaSagrada::crearCapa);
+            event.registerLayerDefinition(com.lucarita.yonga.client.roles.CapaMelena.CAPA, com.lucarita.yonga.client.roles.CapaMelena::crearCapa);
             event.registerLayerDefinition(CapaArmonica.CAPA, CapaArmonica::crearCapa);
             event.registerLayerDefinition(CapaMedallon.CAPA, CapaMedallon::crearCapa);
             event.registerLayerDefinition(CapaRosario.CAPA, CapaRosario::crearCapa);
@@ -295,6 +367,14 @@ public final class ClientSetup {
                 }
             }
         }
+        if (Modulo.FE.activo()) {
+            for (String tipoSkin : event.getSkins()) {
+                PlayerRenderer renderJugador = event.getSkin(tipoSkin);
+                if (renderJugador != null) {
+                    renderJugador.addLayer(new com.lucarita.yonga.client.fe.CapaYelmoAstas(renderJugador, event.getEntityModels()));
+                }
+            }
+        }
         if (!Modulo.ROLES.activo()) {
             return;
         }
@@ -304,10 +384,14 @@ public final class ClientSetup {
                 renderJugador.addLayer(new CapaParapente(renderJugador, event.getEntityModels()));
                 renderJugador.addLayer(new CapaAntifaz(renderJugador, event.getEntityModels()));
                 renderJugador.addLayer(new CapaSagrada(renderJugador, event.getEntityModels()));
+                renderJugador.addLayer(new com.lucarita.yonga.client.roles.CapaMelena(renderJugador, event.getEntityModels()));
                 renderJugador.addLayer(new CapaArmonica(renderJugador, event.getEntityModels()));
                 renderJugador.addLayer(new CapaMedallon(renderJugador, event.getEntityModels()));
                 renderJugador.addLayer(new CapaRosario(renderJugador, event.getEntityModels()));
                 renderJugador.addLayer(new CapaIman(renderJugador, event.getEntityModels()));
+                if (Modulo.CRIATURAS.activo()) {
+                    renderJugador.addLayer(new com.lucarita.yonga.client.criaturas.CapaMascara(renderJugador));
+                }
             }
         }
     }

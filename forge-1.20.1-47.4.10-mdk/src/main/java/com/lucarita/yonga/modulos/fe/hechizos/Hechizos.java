@@ -30,6 +30,8 @@ import java.util.UUID;
  *
  * Versiones II: solo para el oficio Sacerdote, a partir del rango que diga Sacerdote.java
  * (Oficial: Gran Salto II y Expulsión II; Maestro: Castigo del Cielo II y Proyectil Oscuro II).
+ * Versiones III: el Sacerdote Maestro en el nivel 101 (Castigo del Cielo III) o -101 (Proyectil Oscuro III),
+ * ver HechizosSupremos.
  */
 public final class Hechizos {
 
@@ -135,6 +137,10 @@ public final class Hechizos {
             jugador.displayClientMessage(Component.translatable("yonga.hechizo.sin_objetivos"), true);
             return false;
         }
+        if (HechizosSupremos.supremo(jugador, Hechizo.CASTIGO_DEL_CIELO)) {
+            HechizosSupremos.tresRayos(jugador, objetivos);      // III (Alfa): tres rayos a cada uno
+            return true;
+        }
         ServerLevel nivel = jugador.serverLevel();
         for (LivingEntity objetivo : objetivos) {
             LightningBolt rayo = EntityType.LIGHTNING_BOLT.create(nivel);
@@ -182,7 +188,9 @@ public final class Hechizos {
     public static boolean proyectilOscuro(ServerPlayer jugador) {
         int potencia = Sacerdote.hechizoMejorado(jugador, Hechizo.PROYECTIL_OSCURO) ? PROYECTIL_POTENCIA_II : PROYECTIL_POTENCIA;
         Vec3 mirada = jugador.getLookAngle();
-        LargeFireball bola = new LargeFireball(jugador.level(), jugador, mirada.x, mirada.y, mirada.z, potencia);
+        boolean supremo = HechizosSupremos.supremo(jugador, Hechizo.PROYECTIL_OSCURO);    // III (Omega): agujero negro
+        LargeFireball bola = supremo ? HechizosSupremos.bolaAgujero(jugador, mirada)
+                : new LargeFireball(jugador.level(), jugador, mirada.x, mirada.y, mirada.z, potencia);
         // Sale un poco por delante de los ojos para no chocar con el propio jugador
         bola.setPos(jugador.getX() + mirada.x * 1.5, jugador.getEyeY() - 0.2 + mirada.y * 1.5, jugador.getZ() + mirada.z * 1.5);
         jugador.level().addFreshEntity(bola);

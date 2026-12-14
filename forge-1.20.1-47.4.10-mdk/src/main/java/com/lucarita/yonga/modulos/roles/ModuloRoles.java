@@ -57,12 +57,10 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraft.world.item.BedItem;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.PushReaction;
-import com.lucarita.yonga.modulos.roles.oficios.SacoDormirBlock;
 import com.lucarita.yonga.modulos.roles.oficios.Sagrado;
 import com.lucarita.yonga.modulos.roles.oficios.IncensarioSueloBlock;
 import com.lucarita.yonga.modulos.roles.oficios.GarfioItem;
@@ -134,18 +132,22 @@ public final class ModuloRoles {
             () -> new Sagrado.Distintivo("yonga.sagrado.cuernos", new Item.Properties()));
 
     // Sacerdote: rosario (Novato). Va en la cara; rezas y blasfemas más rápido (ver Sacerdote)
+    // Sacerdote: agua bendita y agua oscura (Aprendiz). Frascos arrojadizos contra los mobs de fe del otro bando
+    public static final RegistryObject<Item> AGUA_BENDITA = ITEMS.register("agua_bendita",
+            () -> new com.lucarita.yonga.modulos.roles.oficios.AguaBendita.Frasco(false, new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> AGUA_OSCURA = ITEMS.register("agua_oscura",
+            () -> new com.lucarita.yonga.modulos.roles.oficios.AguaBendita.Frasco(true, new Item.Properties().stacksTo(16)));
+
+    // Capa de melena (con las melenas de los leones de guerra). Va en el hueco de la cara y se ve en los hombros:
+    // Fuerza I y resistencia al empuje (ver cara/Cara)
+    public static final RegistryObject<Item> CAPA_MELENA = ITEMS.register("capa_melena",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> ROSARIO = ITEMS.register("rosario",
             () -> new Item(new Item.Properties().stacksTo(1)));
     // Sacerdote: báculo (Oficial). Pega poco, pero cada golpe cargado gasta maná y pega mucho más
     public static final RegistryObject<Item> BACULO = ITEMS.register("baculo",
             () -> new BaculoItem(new Item.Properties()));
-
-    // Explorador: saco de dormir (Aprendiz). Como una cama, más cómodo, y no guarda el punto de aparición.
-    public static final RegistryObject<Block> SACO_DORMIR = BLOQUES.register("saco_dormir",
-            () -> new SacoDormirBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).sound(SoundType.WOOL)
-                    .strength(0.2f).noOcclusion().pushReaction(PushReaction.DESTROY)));
-    public static final RegistryObject<Item> SACO_DORMIR_ITEM = ITEMS.register("saco_dormir",
-            () -> new BedItem(SACO_DORMIR.get(), new Item.Properties().stacksTo(1)));
 
     // Sacerdote: incensarios de suelo (Aprendiz). Encendidos alejan a los mobs de fe del otro lado (ver IncensarioSueloBlock)
     public static final RegistryObject<Block> INCENSARIO_LUMINOSO = BLOQUES.register("incensario_luminoso",
@@ -258,6 +260,20 @@ public final class ModuloRoles {
 
     public static final RegistryObject<Item> ESCANER = ITEMS.register("escaner", () -> new EscanerItem(new Item.Properties()));
 
+    // ---------- INGENIERO MAESTRO: la torreta ----------
+    public static final RegistryObject<Block> TORRETA = BLOQUES.register("torreta",
+            () -> new com.lucarita.yonga.modulos.roles.oficios.TorretaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .sound(SoundType.METAL).strength(5.0f, 1200.0f).requiresCorrectToolForDrops().noOcclusion()));
+    public static final RegistryObject<Item> TORRETA_ITEM = ITEMS.register("torreta",
+            () -> new BlockItem(TORRETA.get(), new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<BlockEntityType<com.lucarita.yonga.modulos.roles.oficios.TorretaBlock.Entidad>> ENTIDAD_TORRETA =
+            ENTIDADES_BLOQUE.register("torreta", () -> BlockEntityType.Builder.of(
+                    com.lucarita.yonga.modulos.roles.oficios.TorretaBlock.Entidad::new, TORRETA.get()).build(null));
+
+    // ---------- SACERDOTE MAESTRO: el relicario ----------
+    public static final RegistryObject<Item> RELICARIO = ITEMS.register("relicario",
+            () -> new com.lucarita.yonga.modulos.roles.oficios.Relicario.Objeto(new Item.Properties()));
+
     // Taladro: pico a motor con combustible (3x3)
     public static final RegistryObject<Item> TALADRO = ITEMS.register("taladro",
             () -> new TaladroItem(new Item.Properties().fireResistant()));
@@ -281,6 +297,12 @@ public final class ModuloRoles {
                     .build("nota_proyectil"));
 
     // El incensario del botafumeiro cuando está lanzado
+    // El frasco de agua bendita (u oscura) cuando vuela
+    public static final RegistryObject<EntityType<com.lucarita.yonga.modulos.roles.oficios.AguaBendita.Lanzada>> AGUA_LANZADA =
+            ENTIDADES.register("agua_lanzada", () -> EntityType.Builder.<com.lucarita.yonga.modulos.roles.oficios.AguaBendita.Lanzada>of(
+                    com.lucarita.yonga.modulos.roles.oficios.AguaBendita.Lanzada::new, MobCategory.MISC)
+                    .sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10).build("agua_lanzada"));
+
     public static final RegistryObject<EntityType<IncensarioEntity>> INCENSARIO = ENTIDADES.register("incensario",
             () -> EntityType.Builder.<IncensarioEntity>of(IncensarioEntity::new, MobCategory.MISC)
                     .sized(0.5f, 0.5f).clientTrackingRange(8).updateInterval(2)
@@ -369,9 +391,14 @@ public final class ModuloRoles {
         MinecraftForge.EVENT_BUS.addListener(Cara::alEmpezarAVer);
         MinecraftForge.EVENT_BUS.addListener(Cara::alSalir);
 
+        // Relicario (Sacerdote Maestro): lo último al morir, por si otro lo cancela
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST,
+                com.lucarita.yonga.modulos.roles.oficios.Relicario::alMorir);
+        MinecraftForge.EVENT_BUS.addListener(com.lucarita.yonga.modulos.roles.oficios.Relicario::alSoltarExperiencia);
+        MinecraftForge.EVENT_BUS.addListener(com.lucarita.yonga.modulos.roles.oficios.Relicario::alReaparecer);
+
         // Habilidades de oficio
         MinecraftForge.EVENT_BUS.addListener(Explorador::alRecibirDano);
-        MinecraftForge.EVENT_BUS.addListener(SacoDormirBlock::alGuardarAparicion);
         MinecraftForge.EVENT_BUS.addListener(Sagrado::alRecibirDano);
         MinecraftForge.EVENT_BUS.addListener(BaculoItem::alAtacar);
         MinecraftForge.EVENT_BUS.addListener(BaculoItem::alRecibirDano);
@@ -384,7 +411,6 @@ public final class ModuloRoles {
         MinecraftForge.EVENT_BUS.addListener(RadiocaseteItem::alSalir);
         MinecraftForge.EVENT_BUS.addListener(RadiocaseteItem::alCambiarDimension);
         MinecraftForge.EVENT_BUS.addListener(RadiocaseteItem::alMorir);
-        MinecraftForge.EVENT_BUS.addListener(SacoDormirBlock::alDespertar);
         MinecraftForge.EVENT_BUS.addListener(IncensarioSueloBlock::alAparecer);
         MinecraftForge.EVENT_BUS.addListener(Musica::alSalir);
         MinecraftForge.EVENT_BUS.addListener(EscudoTamborItem::alBloquear);

@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "yonga:modulo_activo",
+      "modulo": "roles"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "yonga:modulo_activo",
+        "modulo": "fe"
+      }
+    }
+  ],
+  "type": "yonga:receta_oficio",
+  "oficio": "melomano",
+  "rango": "oficial",
+  "category": "equipment",
+  "pattern": [
+    " LN",
+    "SPL",
+    "PS "
+  ],
+  "key": {
+    "L": {
+      "item": "yonga:lucarita"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "P": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "yonga:bajo_hacha"
+  }
+}

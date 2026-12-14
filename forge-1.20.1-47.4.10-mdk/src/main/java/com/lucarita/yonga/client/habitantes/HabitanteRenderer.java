@@ -31,8 +31,16 @@ public class HabitanteRenderer extends LivingEntityRenderer<Habitante, ModeloHab
     private static final int[] COLORES_PELO = {
             0x2A2420, 0x4E3424, 0x7A5032, 0xA07A50, 0xF0D290, 0xC4602A, 0x9A9A9C, 0xF4F2EE};
 
+    /**
+     * Los ojos de cada cara (como ESTILO_OJOS en herramientas/dibujar_habitantes.py): 0 normales, 1 cerrados felices,
+     * 2 brillantes / grandes, 3 entornados, 4 guiño, 5 sorpresa. [0 hombre · 1 mujer][cara]
+     */
+    private static final int ESTILOS_OJOS = 6;
+    private static final int[][] ESTILO_OJOS = {
+            {0, 0, 0, 0, 0, 0, 0, 1, 3, 5, 4, 0, 1, 0, 2, 3},
+            {0, 0, 0, 0, 0, 0, 5, 1, 4, 2, 3, 0, 3, 1, 5, 0}};
     private static final ResourceLocation[][][] PIEL = new ResourceLocation[2][Habitante.TONOS][Habitante.CARAS];
-    private static final ResourceLocation[][] OJOS = new ResourceLocation[2][Habitante.OJOS];
+    private static final ResourceLocation[][][] OJOS = new ResourceLocation[2][Habitante.OJOS][ESTILOS_OJOS];
     /** Las texturas de cada época (ropa, pelo, barba, complemento, marca), según se van pidiendo. */
     private static final java.util.Map<String, ResourceLocation> CACHE = new java.util.HashMap<>();
 
@@ -42,7 +50,9 @@ public class HabitanteRenderer extends LivingEntityRenderer<Habitante, ModeloHab
             for (int t = 0; t < Habitante.TONOS; t++) {
                 for (int c = 0; c < Habitante.CARAS; c++) PIEL[s][t][c] = textura("piel_" + sexo + "_" + t + "_" + c);
             }
-            for (int i = 0; i < Habitante.OJOS; i++) OJOS[s][i] = textura("ojos_" + sexo + "_" + i);
+            for (int i = 0; i < Habitante.OJOS; i++) {
+                for (int e = 0; e < ESTILOS_OJOS; e++) OJOS[s][i][e] = textura("ojos_" + sexo + "_" + i + "_" + e);
+            }
         }
     }
 
@@ -119,7 +129,7 @@ public class HabitanteRenderer extends LivingEntityRenderer<Habitante, ModeloHab
     public ResourceLocation getTextureLocation(Habitante h) {
         int pelo = COLORES_PELO[h.colorPelo()];
         return PielCompuesta.de(PIEL[h.esMujer() ? 1 : 0][h.tonoPiel()][h.cara()],
-                new PielCompuesta.Capa(OJOS[h.esMujer() ? 1 : 0][h.colorOjos()], 0xFFFFFF),
+                new PielCompuesta.Capa(OJOS[h.esMujer() ? 1 : 0][h.colorOjos()][ESTILO_OJOS[h.esMujer() ? 1 : 0][h.cara()]], 0xFFFFFF),
                 new PielCompuesta.Capa(h.marca() == 0 ? null : deEpoca("marca", h, true, h.marca()), 0xFFFFFF),
                 new PielCompuesta.Capa(ropa(h), 0xFFFFFF),
                 new PielCompuesta.Capa(pelo(h), pelo),

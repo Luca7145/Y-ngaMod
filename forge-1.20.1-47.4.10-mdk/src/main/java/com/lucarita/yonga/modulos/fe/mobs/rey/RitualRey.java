@@ -24,7 +24,7 @@ import java.util.Set;
  * El ritual del Rey de Arenisca (como los del Pez y Zor):
  *
  *        O . O        O = un BLOQUE DE ORO en cada esquina, sobre la arenisca
- *        . C .        C = una CALABAZA TALLADA (o una lámpara de calabaza) en el centro: al ponerla, empieza
+ *        . C .        C = un NÚCLEO DE ARENISCA (lo suelta el centinela de arenisca) en el centro: al ponerlo, empieza
  *        O . O
  *    sobre una plataforma de 3x3 de arenisca (cualquiera: normal, cincelada, cortada, lisa, roja...).
  *
@@ -48,7 +48,7 @@ public final class RitualRey {
     /** Se registra en ModuloFe (bus de Forge). */
     public static void alColocar(BlockEvent.EntityPlaceEvent evento) {
         BlockState puesto = evento.getPlacedBlock();
-        if (!(puesto.is(Blocks.CARVED_PUMPKIN) || puesto.is(Blocks.JACK_O_LANTERN)) || !(evento.getLevel() instanceof ServerLevel nivel)
+        if (!puesto.is(ModuloFe.NUCLEO_ARENISCA.get()) || !(evento.getLevel() instanceof ServerLevel nivel)
                 || !(evento.getEntity() instanceof Player jugador)) {
             return;
         }

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "yonga:bloque_lucarita",
+    {
+      "id": "yonga:exhibidor",
+      "required": false
+    }
+  ]
+}

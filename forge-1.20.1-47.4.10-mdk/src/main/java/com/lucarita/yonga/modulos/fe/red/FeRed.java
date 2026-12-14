@@ -12,7 +12,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
  */
 public final class FeRed {
 
-    private static final String VERSION = "6";
+    private static final String VERSION = "7";
 
     public static final SimpleChannel CANAL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(YongaMain.MOD_ID, "fe"),
@@ -48,6 +48,11 @@ public final class FeRed {
                 .encoder(AgarreReyPacket::codificar)
                 .decoder(AgarreReyPacket::decodificar)
                 .consumerMainThread(AgarreReyPacket::manejar)
+                .add();
+        CANAL.messageBuilder(IntroAnversoPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(IntroAnversoPacket::codificar)
+                .decoder(IntroAnversoPacket::decodificar)
+                .consumerMainThread(IntroAnversoPacket::manejar)
                 .add();
     }
 }

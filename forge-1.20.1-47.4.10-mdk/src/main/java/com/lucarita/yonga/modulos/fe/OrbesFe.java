@@ -42,6 +42,8 @@ public final class OrbesFe {
     private static final float PORCENTAJE_RESTO = 0.8f;
     // Mobs de fe (hadas, etc.): dan toda su vida en fe. Los oscuros suman y los luminosos restan.
     private static final float PORCENTAJE_MOBS_FE = 1.0f;
+    // Jefes: el 60 % de su vida base, a cada jugador que peleaba
+    private static final float PORCENTAJE_JEFES = 0.6f;
 
     private static final long VENTANA_REPETICION = 10 * 60 * 20;   // 10 minutos en ticks
     private static final float PENALIZACION_POR_REPETICION = 0.05f;
@@ -75,6 +77,12 @@ public final class OrbesFe {
             return;
         }
 
+        // Los jefes (los nuestros, el Wither y la dragona): fe para todos los que pelearon (ver jefe())
+        if (com.lucarita.yonga.modulos.fe.mobs.MobFe.esJefe(muerto)) {
+            jefe(nivel, muerto);
+            return;
+        }
+
         Player asesino = null;
         if (evento.getSource().getEntity() instanceof Player jugador) {
             asesino = jugador;
@@ -85,10 +93,6 @@ public final class OrbesFe {
             return;
         }
 
-        // Los jefes no dan ni quitan fe (sería muchísima): su premio es la experiencia y el botín
-        if (muerto instanceof com.lucarita.yonga.modulos.fe.mobs.Jefe) {
-            return;
-        }
         float signo;
         float porcentaje;
         if (muerto instanceof MobFe mobFe) {
@@ -107,6 +111,26 @@ public final class OrbesFe {
             float trozo = Math.min(restante, VALOR_MAXIMO_POR_ORBE);
             restante -= trozo;
             nivel.addFreshEntity(OrbeFe.crear(nivel, muerto.getX(), muerto.getY() + 0.5, muerto.getZ(), signo * trozo));
+        }
+    }
+
+    /**
+     * Fe de un jefe: el 60 % de su vida base (sin lo que gana por haber más jugadores), en orbes que salen de él al
+     * morir, como la experiencia: quien los coja se los queda (con varios, hay que pelearse por ellos). Los jefes oscuros
+     * dan fe; los luminosos la quitan (como todos los mobs de fe). Sin penalización por repetir: cuesta lo suyo volver
+     * a invocarlos. Zor 108 · Tálasa 132 · Wither 180 · Rey de arenisca -144 · dragona -120 · Pez del viento -300.
+     */
+    private static void jefe(ServerLevel nivel, LivingEntity muerto) {
+        Boolean oscuro = com.lucarita.yonga.modulos.fe.mobs.MobFe.lado(muerto);
+        if (oscuro == null) return;
+        var vida = muerto.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        double base = vida != null ? vida.getBaseValue() : muerto.getMaxHealth();
+        float restante = (float) (base * PORCENTAJE_JEFES);
+        float signo = oscuro ? 1.0f : -1.0f;
+        while (restante > 0.001f) {
+            float trozo = Math.min(restante, VALOR_MAXIMO_POR_ORBE);
+            restante -= trozo;
+            nivel.addFreshEntity(OrbeFe.crear(nivel, muerto.getX(), muerto.getY() + muerto.getBbHeight() * 0.5, muerto.getZ(), signo * trozo));
         }
     }
 

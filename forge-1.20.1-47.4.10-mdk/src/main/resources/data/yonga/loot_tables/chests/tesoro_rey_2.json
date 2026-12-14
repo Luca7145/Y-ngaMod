@@ -1,0 +1,347 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:apple",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:baked_potato",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_cod",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pumpkin_pie",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sand",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_nugget",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rabbit_hide",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_carrot",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:raw_gold",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rabbit_foot",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "enchantments": [
+                "minecraft:bane_of_arthropods",
+                "minecraft:smite",
+                "minecraft:knockback",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:blast_protection",
+                "minecraft:feather_falling",
+                "minecraft:respiration",
+                "minecraft:aqua_affinity",
+                "minecraft:punch",
+                "minecraft:lure",
+                "minecraft:luck_of_the_sea",
+                "minecraft:impaling",
+                "minecraft:binding_curse",
+                "minecraft:vanishing_curse",
+                "minecraft:protection",
+                "minecraft:sharpness",
+                "minecraft:power",
+                "minecraft:efficiency",
+                "minecraft:unbreaking",
+                "minecraft:thorns",
+                "minecraft:depth_strider",
+                "minecraft:fire_aspect",
+                "minecraft:flame",
+                "minecraft:quick_charge",
+                "minecraft:piercing",
+                "minecraft:multishot",
+                "minecraft:loyalty",
+                "minecraft:riptide"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "minecraft:music_discs",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "yonga:pepita_lucarita",
+          "weight": 7,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_sword",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "type": "minecraft:uniform",
+                "min": 0.3,
+                "max": 0.7
+              }
+            },
+            {
+              "function": "minecraft:enchant_with_levels",
+              "levels": {
+                "type": "minecraft:uniform",
+                "min": 5,
+                "max": 15
+              },
+              "treasure": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cronica",
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas de la Arena, I\",author:\"Edda de las Caravanas\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DE LA ARENA\\\\n\\\\nVolumen primero:\\\\nEl rey que dijo no\"}','{\"text\": \"Yo, Edda, nací en una caravana y crecí entre dunas. Lo que escribo aquí me lo enseñó el viejo Ezequiel, que fue maestro de caravanas durante cuarenta años y nunca perdió un camello.\"}','{\"text\": \"Antes de la guerra, el desierto tenía rey. No era un hombre: era un gigante de arenisca, alto como once casas puestas una encima de otra, con una calabaza por cabeza y una corona de oro.\"}','{\"text\": \"El Rey de Arenisca guardaba los caminos de las dunas. Para que le ayudaran, talló de su propia piedra a los centinelas: gigantes más pequeños, a su imagen, con la misma calabaza encendida por cabeza.\"}','{\"text\": \"Cuando los regentes juraron lealtad al Anverso de Dios, el Rey se negó. Dicen que fue el único de los grandes que dijo que no. Para castigarlo, el Anverso partió el tiempo bajo sus pies y lo enterró en la arena.\"}','{\"text\": \"Sus centinelas se quedaron quietos donde estaban, esperando una orden que nunca llegó. Hoy parecen estatuas medio enterradas, pero, si te acercas demasiado, se despiertan. No saben que su rey ya no manda.\"}','{\"text\": \"—¿Y si lo despertamos? —le pregunté a Ezequiel.\\\\n—Despertarlo no es lo difícil. Lo difícil es tener sitio. Cuando se pone en pie, el Rey ocupa medio cielo.\"}','{\"text\": \"Me explicó que hace falta un llano enorme, de muchos pasos en todas direcciones: ni montes ni barrancos. Los palmerales dan igual, porque los aplasta al andar. Y encima, nada: solo cielo, y mucho.\"}','{\"text\": \"—¿Y en otros mundos? ¿En el del fuego?\\\\n—Allí el cielo es de piedra, niña. El Rey se daría con la corona en el techo.\\\\n\\\\n(Continúa en el volumen segundo).\"}']}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas de la Arena, II\",author:\"Edda de las Caravanas\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DE LA ARENA\\\\n\\\\nVolumen segundo:\\\\nEl suelo del rey\"}','{\"text\": \"Ezequiel guardaba un mapa viejo con una cruz en mitad de un llano. Allí, decía, se reunían los antiguos para hablar con el Rey, antes de que se lo tragara la arena.\"}','{\"text\": \"Cuando llegamos, solo quedaba un cuadrado de nueve losas medio enterradas, tres por tres. Eran de arenisca: la arena del desierto, apretada por los siglos hasta volverse piedra.\"}','{\"text\": \"No eran todas iguales. Unas eran amarillas y otras rojas, como la arena de las mesetas. Unas tenían dibujos labrados, otras estaban cortadas en bloques y otras eran lisas como el agua quieta.\"}','{\"text\": \"—Al Rey le da igual el color o la talla —dijo Ezequiel—. Él está hecho de esa piedra. Le sirve cualquier arenisca, porque cualquier arenisca es un trozo de él.\"}','{\"text\": \"Limpiamos las losas, cambiamos las rotas por otras nuevas y las dejamos bien niveladas. Lino, el mozo de los camellos, preguntó si podía llevarse una de recuerdo.\"}','{\"text\": \"—Llévatela ahora o nunca —le contestó el viejo—. Cuando el Rey se levante, no quedará ni el polvo. El suelo que se le ofrece se lo queda él.\\\\n\\\\n(Continúa en el volumen tercero).\"}']}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas de la Arena, III\",author:\"Edda de las Caravanas\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DE LA ARENA\\\\n\\\\nVolumen tercero:\\\\nEl tributo\"}','{\"text\": \"En tiempos del Rey, las caravanas pagaban tributo para cruzar sus dunas. No pagaban con monedas, porque el Rey no sabía qué hacer con ellas. Pagaban con bloques de oro macizo que brillaran al sol.\"}','{\"text\": \"Según Ezequiel, lo dejaban en las cuatro esquinas de su trono, para que el Rey lo viera desde arriba, mirase por el lado que mirase.\"}','{\"text\": \"Nos costó un año entero de viajes reunir el oro. Fundimos pepitas, lingotes, anillos viejos y hasta una muela de Ezequiel, hasta juntar cuatro bloques macizos.\"}','{\"text\": \"Los pusimos sobre las cuatro losas de las esquinas. Lino quería poner también un bloque en cada lado, para que el tributo fuera mayor. Ezequiel le dio un pescozón.\"}','{\"text\": \"—Un rey cuenta su oro por las esquinas, muchacho, no por los lados. Lo que sobra es un insulto. Y deja libre el centro, que ahí no va oro.\"}','{\"text\": \"—¿Y qué va?\\\\n—Lo que le devuelve la voz. Algo que fue suyo y que hay que ir a quitarle a quien lo guarda.\\\\n\\\\n(Continúa en el volumen cuarto).\"}']}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas de la Arena, IV\",author:\"Edda de las Caravanas\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DE LA ARENA\\\\n\\\\nVolumen cuarto:\\\\nEl corazón del centinela\"}','{\"text\": \"Lo que fue del Rey lo guardan sus centinelas. Cada uno lleva dentro un trozo del corazón de su señor: un núcleo de arenisca que late como una brasa. Es lo que les da vida.\"}','{\"text\": \"Encontramos uno medio enterrado junto a un pozo seco, y despertó al acercarnos. Su mirada quema y ciega, pero después se queda agotado, echando humo, y solo se le puede herir por la espalda.\"}','{\"text\": \"Lino casi pierde los ojos. Al final, el centinela se agrietó, parpadeó y estalló. Entre los escombros quedó su núcleo, todavía caliente, y Ezequiel lo envolvió en un paño como a un recién nacido.\"}','{\"text\": \"Volvimos al llano. Con el oro brillando en las cuatro esquinas, Ezequiel me dejó el honor: puse el núcleo en el centro de la arenisca. Fue lo último que pusimos.\"}','{\"text\": \"La arena tembló durante un rato que me pareció eterno, y luego se abrió. El Rey se alzó hasta tapar el sol. No nos reconoció: nadie que despierta así reconoce a nadie.\"}','{\"text\": \"Ezequiel ya sabía qué hacer: «Las flechas le rebotan y las espadas no le hacen nada. Hay que subírsele encima. Cuando lance el rayo de los ojos, caerá de rodillas. Entonces, a trepar».\"}','{\"text\": \"Trepamos por las muescas de su piedra y por las raíces secas de sus grietas. Tiene tres sellos de oro: uno detrás de la espinilla derecha, otro en la espalda y el último dentro de la corona.\"}','{\"text\": \"La corona no se abre hasta que caen los otros dos. Mientras trepas, el Rey intenta echarte. Si tiembla y se sacude, no te muevas. Si la piedra se agrieta y brilla bajo tus pies, apártate.\"}','{\"text\": \"Y si tiembla largo y fuerte, no hay nada que hacer: te tira a ti y a todos los demás. Toca bajar, esperar al siguiente rayo y volver a empezar.\"}','{\"text\": \"Ezequiel no llegó a ver caer el último sello. Lino y yo sí. Lo que pasó después me lo guardo. Solo diré que, desde entonces, los centinelas del desierto ya no esperan a nadie.\\\\n\\\\n— Fin de las Crónicas de la Arena.\"}']}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

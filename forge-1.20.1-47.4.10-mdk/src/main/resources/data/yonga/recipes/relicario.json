@@ -1,0 +1,39 @@
+{
+  "conditions": [
+    {
+      "type": "yonga:modulo_activo",
+      "modulo": "roles"
+    },
+    {
+      "type": "yonga:modulo_activo",
+      "modulo": "fe"
+    }
+  ],
+  "type": "yonga:receta_oficio",
+  "oficio": "sacerdote",
+  "rango": "maestro",
+  "category": "misc",
+  "pattern": [
+    "GJG",
+    "LTL",
+    "GLG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "J": {
+      "tag": "yonga:objetos_jefe"
+    },
+    "L": {
+      "item": "yonga:lucarita"
+    },
+    "T": {
+      "item": "minecraft:totem_of_undying"
+    }
+  },
+  "result": {
+    "item": "yonga:relicario",
+    "count": 1
+  }
+}

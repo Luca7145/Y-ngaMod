@@ -160,6 +160,7 @@ public final class GuardiaGoals {
 
         private static boolean esAmenaza(Habitante h, LivingEntity e) {
             if (e instanceof Creeper || h.ignora(e)) return false;
+            if (e instanceof com.lucarita.yonga.modulos.fe.mobs.Gargola) return false;   // las gárgolas de los tejados, en paz
             if (!h.esArquero() && e.isInWater() && !e.onGround()) return false;     // los de espada no llegan
             if (e instanceof Raider || e instanceof Enemy) return true;
             if (e instanceof Player jugador && !jugador.isCreative() && !jugador.isSpectator()

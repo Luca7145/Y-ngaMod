@@ -65,6 +65,33 @@ public final class Muebles {
             () -> EntityType.Builder.<Asiento>of(Asiento::new, MobCategory.MISC).sized(0.001f, 0.001f)
                     .noSummon().clientTrackingRange(10).build("asiento"));
 
+    /** Un asiento libre (silla, banco, sofá…) a menos de "radio" bloques, el más cercano; o null. */
+    @Nullable
+    public static net.minecraft.core.BlockPos asientoLibre(net.minecraft.world.level.Level nivel, net.minecraft.core.BlockPos centro, int radio) {
+        net.minecraft.core.BlockPos mejor = null;
+        double distancia = Double.MAX_VALUE;
+        for (net.minecraft.core.BlockPos p : net.minecraft.core.BlockPos.betweenClosed(centro.offset(-radio, -2, -radio), centro.offset(radio, 3, radio))) {
+            if (!nivel.isLoaded(p)) continue;
+            var estado = nivel.getBlockState(p);
+            if (!(estado.getBlock() instanceof MuebleBlock m) || m.config().asiento() < 0) continue;
+            if (!nivel.getEntitiesOfClass(Asiento.class, new net.minecraft.world.phys.AABB(p)).isEmpty()) continue;
+            double d = p.distSqr(centro);
+            if (d < distancia) {
+                distancia = d;
+                mejor = p.immutable();
+            }
+        }
+        return mejor;
+    }
+
+    /** Sienta a un habitante en el asiento de esa posición (si sigue ahí y está libre). */
+    public static boolean sentarHabitante(net.minecraft.world.level.Level nivel, net.minecraft.core.BlockPos pos,
+                                          net.minecraft.world.entity.LivingEntity quien) {
+        var estado = nivel.getBlockState(pos);
+        if (!(estado.getBlock() instanceof MuebleBlock m) || m.config().asiento() < 0) return false;
+        return Asiento.sentar(nivel, pos, estado, m.config().asiento(), quien);
+    }
+
     /** Se llama desde ModuloHabitantes antes de registrar sus listas. */
     public static void registrar(IEventBus bus) {
         MueblesLista.registrar();

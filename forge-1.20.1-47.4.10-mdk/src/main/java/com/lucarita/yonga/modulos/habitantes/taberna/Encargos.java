@@ -112,6 +112,13 @@ public class Encargos extends SavedData {
         return nivel.getDataStorage().computeIfAbsent(Encargos::cargar, Encargos::new, "yonga_encargos");
     }
 
+    /** Un sitio dentro de la taberna de esa aldea, si la tiene (sin crear nada). */
+    @Nullable
+    public BlockPos dentroDe(BlockPos campana) {
+        Datos t = tabernas.get(campana.asLong());
+        return t == null ? null : t.dentro;
+    }
+
     public Datos taberna(BlockPos campana) {
         return tabernas.computeIfAbsent(campana.asLong(), k -> {
             setDirty();

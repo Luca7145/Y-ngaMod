@@ -104,7 +104,7 @@ public class Habitante extends PathfinderMob implements net.minecraft.world.enti
      * maquillaje, pinturas…); barba, complemento y marca tienen además el 0 = nada. La piel, los ojos, el color de pelo
      * y las expresiones (CARAS) son de todas las épocas.
      */
-    public static final int TONOS = 6, CARAS = 6, OJOS = 6, PEINADOS = 20, COLORES_PELO = 8, ROPAS = 20, PECHOS = 8,
+    public static final int TONOS = 6, CARAS = 16, OJOS = 6, PEINADOS = 20, COLORES_PELO = 8, ROPAS = 20, PECHOS = 8,
             CAIDAS = 4, BARBAS = 21, COMPLEMENTOS = 21, MARCAS = 21;
     /** En ASPECTO2: ropa, peinado, barba, complemento y marca, 5 bits cada uno. */
     private static final int A_ROPA = 0, A_PEINADO = 5, A_BARBA = 10, A_COMPLEMENTO = 15, A_MARCA = 20;
@@ -207,6 +207,7 @@ public class Habitante extends PathfinderMob implements net.minecraft.world.enti
         this.goalSelector.addGoal(3, new DormirGoal(this));
         this.goalSelector.addGoal(4, new TrabajarGoal(this));
         this.goalSelector.addGoal(4, new CharlaGoal(this));
+        this.goalSelector.addGoal(4, new CasaGoal(this));
         this.goalSelector.addGoal(4, new PasearGoal(this));
         this.goalSelector.addGoal(5, new net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal(this, 0.55));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.5));
@@ -242,7 +243,7 @@ public class Habitante extends PathfinderMob implements net.minecraft.world.enti
         // (peinado, ropa, barba, complemento y marca van en ASPECTO2: ver más abajo)
         // negro, castaño oscuro, castaño, castaño claro, rubio, pelirrojo, gris, blanco
         aspecto |= ponderado(azar, 24, 26, 20, 10, 9, 6, 3, 2) << B_COLOR;
-        aspecto |= azar.nextInt(CARAS) << B_CARA;                 // nada, rubor/cicatriz, pecas, lunar, sonrisa...
+        aspecto |= azar.nextInt(CARAS) << B_CARA;                 // 16 caras (ver HabitanteRenderer.ESTILO_OJOS)
         aspecto |= azar.nextInt(PECHOS) << B_PECHO;               // tamaño: de muy pequeño a muy grande
         aspecto |= ponderado(azar, 45, 32, 17, 6) << B_CAIDA;     // de recto a caído (los caídos, pocos)
         this.entityData.set(ASPECTO, aspecto);
@@ -487,7 +488,7 @@ public class Habitante extends PathfinderMob implements net.minecraft.world.enti
     public void heredar(@Nullable Habitante a, @Nullable Habitante b) {
         if (a == null && b == null) return;
         int aspecto = this.entityData.get(ASPECTO);
-        int[][] campos = {{B_PIEL, 3}, {B_OJOS, 3}, {B_COLOR, 4}, {B_CARA, 3}};
+        int[][] campos = {{B_PIEL, 3}, {B_OJOS, 3}, {B_COLOR, 4}, {B_CARA, 5}};
         for (int[] c : campos) {
             Habitante de = a == null ? b : b == null ? a : this.random.nextBoolean() ? a : b;
             if (this.random.nextInt(8) == 0) continue;              // un rasgo "del abuelo": se queda el suyo
@@ -569,11 +570,23 @@ public class Habitante extends PathfinderMob implements net.minecraft.world.enti
         this.trabajando = true;
     }
 
-    /** Comprueba que su puesto sigue ahí; si no tiene, busca uno libre a menos de 16 bloques. */
+    /**
+     * Comprueba que su puesto sigue ahí; si no tiene, busca uno libre a menos de 16 bloques. Si lo ha perdido sin haber
+     * comerciado nunca, se queda en paro y cambiará al oficio del puesto que encuentre (como los aldeanos de Minecraft).
+     */
     private void revisarPuesto() {
+        if (enCamino()) return;
         if (this.puesto != null && (!this.oficio.esPuesto(this.level().getBlockState(this.puesto))
-                || this.puesto.distSqr(this.blockPosition()) > 48 * 48)) {
+                || horizontal(this.puesto) > CASA_LEJOS * CASA_LEJOS)) {
             this.puesto = null;
+            // Como los aldeanos de Minecraft: si aún no ha comerciado con nadie (sin experiencia), al perder su puesto
+            // pierde también el oficio, y cogerá el del primer puesto libre que encuentre (el que le pongas al lado).
+            // Con experiencia, sigue con su oficio y busca otro puesto igual.
+            if (this.nivel <= 1 && this.xp <= Oficio.XP_NIVEL[0] && !this.oficio.esTabernero() && !this.lider) {
+                quitarOficio(false);
+                decirEnAlto(Component.translatable("yonga.charla.sin_puesto"));
+                return;
+            }
         }
         if (this.puesto != null) return;
         BlockPos centro = this.blockPosition();
@@ -622,8 +635,6 @@ public class Habitante extends PathfinderMob implements net.minecraft.world.enti
             } else {
                 aviso(jugador, "yonga.libro.solo_creativo");
             }
-        } else if (jugador.getItemInHand(mano).is(ModuloHabitantes.ANILLO.get())) {
-            com.lucarita.yonga.modulos.habitantes.familia.Amor.pedirMano(servidor, this);
         } else if (jugador.isShiftKeyDown() && etapa() >= 2 && this.oficio != null) {
             abrirTienda(servidor);
         } else {
@@ -636,6 +647,15 @@ public class Habitante extends PathfinderMob implements net.minecraft.world.enti
      * Fase 9: un bebé en brazos va montado en el jugador, pero no en su cabeza: delante, a la altura del pecho,
      * mirando hacia donde mira él (ver compat/Compat).
      */
+    /** Sentado en un mueble, como los jugadores (si no, se sentaría por encima del asiento). */
+    @Override
+    public double getMyRidingOffset() {
+        if (this.getVehicle() instanceof com.lucarita.yonga.modulos.habitantes.muebles.Asiento) {
+            return -0.35 * (this.getBbHeight() / 1.8);
+        }
+        return super.getMyRidingOffset();
+    }
+
     @Override
     public void rideTick() {
         super.rideTick();
@@ -715,10 +735,17 @@ public class Habitante extends PathfinderMob implements net.minecraft.world.enti
     /** Cada ~10 s: busca su aldea (la campana más cercana), elige líder si no hay y, si faltan guardias, se alista. */
     private void revisarAldea() {
         if (!(this.level() instanceof ServerLevel nivel)) return;
+        if (enCamino()) return;            // de viaje (con correa, montado o siguiendo a alguien): aún no es de ningún sitio
+        BlockPos antes = this.aldea;
         this.aldea = Aldeas.campanaCerca(nivel, this.blockPosition());
         if (this.aldea == null) {
             // ¿Está en una aldea que se ha quedado sin campana? Se le pone una
             this.aldea = com.lucarita.yonga.modulos.habitantes.aldea.Poblados.reponerCampana(nivel, this.blockPosition());
+        }
+        if (antes != null && !antes.equals(this.aldea) && this.lider) {
+            // Se ha mudado: si era el alcalde de su aldea de antes, allí eligen otro
+            Aldeas.de(nivel).ponerLider(antes, null);
+            this.lider = false;
         }
         if (this.aldea == null) {
             this.lider = false;
@@ -993,15 +1020,39 @@ public class Habitante extends PathfinderMob implements net.minecraft.world.enti
 
     /** Comprueba que su cama sigue ahí; si no tiene, reserva una libre cerca. Los guardias no duermen. */
     private void revisarCama() {
-        if (!(this.level() instanceof ServerLevel nivel) || this.esGuardia() || this.isSleeping()) return;
-        if (this.cama != null && !(nivel.getBlockState(this.cama).getBlock() instanceof net.minecraft.world.level.block.BedBlock)) {
+        if (!(this.level() instanceof ServerLevel nivel) || this.esGuardia() || this.isSleeping() || enCamino()) return;
+        if (this.cama != null && (!(nivel.getBlockState(this.cama).getBlock() instanceof net.minecraft.world.level.block.BedBlock)
+                || horizontal(this.cama) > CASA_LEJOS * CASA_LEJOS)) {
+            // Rota, o se lo han llevado lejos: esta ya no es su casa (no vuelve), busca cama donde está ahora
             soltarCama(nivel);
         }
         if (this.cama == null) {
-            this.cama = nivel.getPoiManager().take(
-                    t -> t.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.HOME),
-                    (t, pos) -> true, this.blockPosition(), 48).orElse(null);
+            var poi = nivel.getPoiManager();
+            var tipo = (java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.entity.ai.village.poi.PoiType>>)
+                    t -> t.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.HOME);
+            // La libre más cercana (no una cualquiera del radio)
+            BlockPos libre = poi.findClosest(tipo, pos -> true, this.blockPosition(), CASA_LEJOS,
+                    net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.HAS_SPACE).orElse(null);
+            if (libre != null) {
+                this.cama = poi.take(tipo, (t, pos) -> pos.equals(libre), libre, 1).orElse(null);
+            }
         }
+    }
+
+    /** Lejos de su cama o su puesto (en horizontal) a partir de lo cual ya no son suyos. */
+    private static final int CASA_LEJOS = 96;     // de punta a punta de una aldea grande no se pierden
+
+    private double horizontal(BlockPos pos) {
+        double dx = pos.getX() + 0.5 - this.getX(), dz = pos.getZ() + 0.5 - this.getZ();
+        return dx * dx + dz * dz;
+    }
+
+    /**
+     * De viaje: con correa, montado (en barca, vagoneta, caballo… o en brazos) o siguiendo a alguien. Mientras tanto no
+     * suelta ni coge cama, puesto ni aldea: así no se queda con la cama de una casa por la que solo pasaba.
+     */
+    public boolean enCamino() {
+        return this.isLeashed() || this.isPassenger() || this.seguido != null;
     }
 
     private void soltarCama(ServerLevel nivel) {
@@ -1270,8 +1321,9 @@ public class Habitante extends PathfinderMob implements net.minecraft.world.enti
 
     public Component descripcion() {
         String sexo = esMujer() ? "f" : "m";
-        if (etapa() >= 2 && this.lider) return Component.translatable("yonga.quien.lider." + sexo);
-        if (etapa() >= 2 && this.guardia) return Component.translatable("yonga.quien.guardia." + sexo);
+        // el cargo, según la época (jefa del clan, magistrado, alcalde… / guerrera, guardia, policía…)
+        if (etapa() >= 2 && this.lider) return Component.translatable("yonga.quien.lider." + epoca().id() + "." + sexo);
+        if (etapa() >= 2 && this.guardia) return Component.translatable("yonga.quien.guardia." + epoca().id() + "." + sexo);
         return switch (etapa()) {
             case 0 -> Component.translatable("yonga.quien.bebe." + sexo);
             case 1 -> Component.translatable("yonga.quien.nino." + sexo);
@@ -1793,7 +1845,7 @@ public class Habitante extends PathfinderMob implements net.minecraft.world.enti
     }
 
     public int cara() {
-        return campo(B_CARA, 3) % CARAS;
+        return campo(B_CARA, 5) % CARAS;      // 5 bits (22-26): 16 caras
     }
 
     private int campo2(int desde) {
@@ -1949,6 +2001,7 @@ public class Habitante extends PathfinderMob implements net.minecraft.world.enti
         } else {
             // De antes de la fase 7: ropa, peinado y barba venían en ASPECTO
             int viejo = h.getInt("aspecto");
+            this.entityData.set(ASPECTO, viejo & ((1 << 25) - 1));   // la barba vieja ocupaba los bits de la cara nueva
             this.entityData.set(ASPECTO2, componerAspecto2((viejo >> B_ROPA) & 15, (viejo >> B_PEINADO) & 7,
                     (viejo >> B_BARBA) & 7, 0, 0));
         }

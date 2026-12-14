@@ -60,7 +60,7 @@ public final class ModuloHabitantes {
     public static final RegistryObject<Item> HUEVO_MUJER = ITEMS.register("huevo_habitante_mujer",
             () -> new HuevoHabitanteItem(true, 0x8A6A48, 0xC85A78, new Item.Properties()));
 
-    /** Fase 5: el anillo de compromiso. Clic derecho a tu pareja con él en la mano para pedirle matrimonio. */
+    /** Fase 5: el anillo de compromiso. Regalárselo a tu pareja (botón Regalar, con él en la mano) es pedirle matrimonio. */
     public static final RegistryObject<Item> ANILLO = ITEMS.register("anillo",
             () -> new Item(new Item.Properties().stacksTo(16)));
 
@@ -78,6 +78,9 @@ public final class ModuloHabitantes {
 
     public static void registrar(IEventBus bus) {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, HabitantesConfig.SPEC, "yonga-habitantes.toml");
+        // tiempos de un archivo viejo → los de ahora
+        bus.addListener((net.minecraftforge.fml.event.config.ModConfigEvent.Loading e) -> HabitantesConfig.revisarVersion(e));
+        bus.addListener((net.minecraftforge.fml.event.config.ModConfigEvent.Reloading e) -> HabitantesConfig.revisarVersion(e));
         com.lucarita.yonga.modulos.habitantes.muebles.Muebles.registrar(bus);   // muebles y adornos de las casas
         com.lucarita.yonga.modulos.habitantes.compat.Compat.registrar(bus);     // fase 9: Create, Carry On, bebés en brazos
         ENTIDADES.register(bus);

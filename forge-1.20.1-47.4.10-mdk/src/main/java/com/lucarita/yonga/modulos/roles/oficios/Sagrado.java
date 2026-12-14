@@ -71,9 +71,11 @@ public final class Sagrado {
 
     /** Se registra en ModuloRoles. */
     public static void alRecibirDano(LivingHurtEvent evento) {
-        if (!(evento.getEntity() instanceof Player jugador) || !(evento.getSource().getEntity() instanceof MobFe mob)) {
-            return;
+        Boolean lado = evento.getSource().getEntity() == null ? null : MobFe.lado(evento.getSource().getEntity());
+        if (!(evento.getEntity() instanceof Player jugador) || lado == null) {
+            return;                                   // (también protege del Wither y de la dragona, jefes de fe)
         }
+        boolean oscuro = lado;
         float tunica = 0;
         for (EquipmentSlot hueco : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             if (jugador.getItemBySlot(hueco).getItem() instanceof PiezaTunica pieza) {
@@ -82,9 +84,9 @@ public final class Sagrado {
         }
         float queda = 1.0f - Math.min(tunica, 0.95f);
         ItemStack cara = Cara.obtener(jugador);
-        if (mob.esOscuro() && cara.is(ModuloRoles.HALO.get())) {
+        if (oscuro && cara.is(ModuloRoles.HALO.get())) {
             queda *= 1.0f - HALO;
-        } else if (!mob.esOscuro() && cara.is(ModuloRoles.CUERNOS.get())) {
+        } else if (!oscuro && cara.is(ModuloRoles.CUERNOS.get())) {
             queda *= 1.0f - CUERNOS;
         }
         if (queda < 1.0f) {

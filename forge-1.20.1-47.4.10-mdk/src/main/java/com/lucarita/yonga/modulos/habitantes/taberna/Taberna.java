@@ -86,6 +86,22 @@ public final class Taberna {
         Encargos datos = Encargos.de(nivel);
         Encargos.Datos t = datos.taberna(campana);
         long ahora = nivel.getGameTime();
+        if (t.tablon == null && com.lucarita.yonga.modulos.habitantes.aldea.Poblados.aldeaEn(nivel, campana) == null) {
+            // Aldea hecha por un jugador (una campana que ha puesto él): no se le planta un edificio en medio de lo
+            // suyo. Su taberna es la que él monte: un tablón de encargos y un caldero cerca de la campana.
+            if (ahora - t.ultimoIntento < 600) return;
+            t.ultimoIntento = ahora;
+            BlockPos tablon = buscarCerca(nivel, campana, e -> e.is(ModuloHabitantes.TABLON.get()));
+            BlockPos caldero = buscarCerca(nivel, campana, e -> e.is(net.minecraft.tags.BlockTags.CAULDRONS));
+            if (tablon == null || caldero == null) return;
+            t.tablon = tablon;
+            t.caldero = caldero;
+            t.dentro = caldero;
+            t.intentos = 0;
+            datos.marcar();
+            if (tabernero(nivel, campana) == null) ponerTabernero(nivel, campana, new EdificioTaberna.Hecho(tablon, caldero, caldero));
+            return;
+        }
         if (t.tablon == null) {
             if (!com.lucarita.yonga.modulos.habitantes.aldea.Poblados.lista(nivel, campana)) return;
             // Sin tope de intentos: si no hay sitio se vuelve a mirar cada medio minuto (los árboles se talan, el
@@ -128,6 +144,16 @@ public final class Taberna {
             renovar(nivel, campana, t, ahora);
             datos.marcar();
         }
+    }
+
+    /** Un bloque así a menos de 24 bloques de la campana (y 6 de altura), o null. */
+    @org.jetbrains.annotations.Nullable
+    private static BlockPos buscarCerca(ServerLevel nivel, BlockPos campana,
+                                        java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> es) {
+        for (BlockPos p : BlockPos.betweenClosed(campana.offset(-24, -6, -24), campana.offset(24, 6, 24))) {
+            if (nivel.isLoaded(p) && es.test(nivel.getBlockState(p))) return p.immutable();
+        }
+        return null;
     }
 
     /** /yonga taberna: levanta la taberna de la aldea más cercana justo donde está el jugador. */

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "yonga:flecha_celestial",
+      "required": false
+    }
+  ]
+}

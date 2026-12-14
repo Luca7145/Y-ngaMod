@@ -59,6 +59,10 @@ public class ModCreativeTabs {
                             ModuloHabitantes.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
                         }
 
+                        if (Modulo.CRIATURAS.activo()) {
+                            com.lucarita.yonga.modulos.criaturas.ModuloCriaturas.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
+                        }
+
                         if (Modulo.SANGRADO.activo()) {
                             ModuloSangrado.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
                             for (int nivel = 1; nivel <= 3; nivel++) {

@@ -1,0 +1,323 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:apple",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:baked_potato",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_cod",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pumpkin_pie",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:charcoal",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:fire_charge",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:magma_cream",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blaze_powder",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blaze_rod",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gilded_blackstone",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "enchantments": [
+                "minecraft:bane_of_arthropods",
+                "minecraft:smite",
+                "minecraft:knockback",
+                "minecraft:fire_protection",
+                "minecraft:projectile_protection",
+                "minecraft:blast_protection",
+                "minecraft:feather_falling",
+                "minecraft:respiration",
+                "minecraft:aqua_affinity",
+                "minecraft:punch",
+                "minecraft:lure",
+                "minecraft:luck_of_the_sea",
+                "minecraft:impaling",
+                "minecraft:binding_curse",
+                "minecraft:vanishing_curse",
+                "minecraft:protection",
+                "minecraft:sharpness",
+                "minecraft:power",
+                "minecraft:efficiency",
+                "minecraft:unbreaking",
+                "minecraft:thorns",
+                "minecraft:depth_strider",
+                "minecraft:fire_aspect",
+                "minecraft:flame",
+                "minecraft:quick_charge",
+                "minecraft:piercing",
+                "minecraft:multishot",
+                "minecraft:loyalty",
+                "minecraft:riptide"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:tag",
+          "name": "minecraft:music_discs",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "yonga:pepita_lucarita",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "name": "cronica",
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas de la Brasa, I\",author:\"Tobías, aprendiz de herrero\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DE LA BRASA\\\\n\\\\nVolumen primero:\\\\nEl fuego del hogar\"}','{\"text\": \"Me llamo Tobías, y fui aprendiz en la fragua de los Ferrán, en las mesetas rojas. Esta es la historia de Maren Ferrán, la hija del herrero, y del dragón que le quemó la casa.\"}','{\"text\": \"Antes de la guerra, Zor no era el Quemado. Era el fuego que dormía bajo las mesetas. Los viejos decían que, si las fraguas nunca se enfriaban, era porque él se enroscaba bajo la tierra para darles calor.\"}','{\"text\": \"Una vez al año salía. La tierra temblaba, se abría un agujero humeante y Zor subía en columna, largo como un río, con escamas de brasa. Luego daba vueltas en el cielo antes de volver a hundirse.\"}','{\"text\": \"Por eso las aldeas tenían en lo alto una explanada sin casas ni árboles. «Zor necesita sitio para dar sus vueltas», decía el padre de Maren. «En un barranco se ahogaría, y bajo un techo no saldría jamás».\"}','{\"text\": \"Hubo un forastero del mundo de fuego que se rio de aquello. «Allí abajo no hace falta llamar a nadie», dijo. «No hay cielo por el que volar». Esa noche se fue sin ver a Zor, y nunca entendió lo que se perdía.\"}','{\"text\": \"Entonces llegó la guerra. Cuando los regentes juraron lealtad al Anverso de Dios, Zor juró con ellos. Dicen que el Anverso le dio un fuego nuevo, más fuerte, pero que ese fuego lo quemó por dentro.\"}','{\"text\": \"Desde entonces su llama es azul y fría. Aquel año salió de la tierra en mitad de la aldea, sin avisar, y se llevó por delante la casa de los Ferrán. El hermano pequeño de Maren estaba dentro.\"}','{\"text\": \"Maren tenía dieciséis años. Esa noche no lloró. Se sentó delante de las cenizas y dijo que haría salir a Zor de la tierra, y que esta vez sería ella la que eligiera dónde.\\\\n\\\\n(Continúa en el volumen segundo).\"}']}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas de la Brasa, II\",author:\"Tobías, aprendiz de herrero\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DE LA BRASA\\\\n\\\\nVolumen segundo:\\\\nLa piedra negra\"}','{\"text\": \"La vieja Tula había visto salir a Zor muchas veces, cuando aún era el fuego del hogar. Maren fue a verla con una pregunta: ¿sobre qué se le llamaba?\"}','{\"text\": \"—Sobre lo que él conoce —dijo Tula—. Zor nació en el mundo de fuego, y allí la piedra es negra como el carbón apagado. Los cerdos de oro levantan sus fortalezas con ella. Si la pisa, se siente en casa.\"}','{\"text\": \"Maren cruzó el portal con un saco de oro, porque Tula le había advertido que aquellos cerdos no dan nada gratis. Pasó un mes allí abajo, entre ríos de lava, cambiando oro por piedra.\"}','{\"text\": \"Volvió con bloques de todas clases: en bruto, pulida, en ladrillos, labrada. Uno tenía vetas de oro y se lo quiso dar a Tula, pero la vieja se rio. «Ponlo también. A Zor siempre le gustó el oro».\"}','{\"text\": \"En lo alto de la meseta, en la explanada de siempre, Maren asentó nueve bloques: tres por tres, bien nivelados. Yo le ayudé a subirlos. Pesaban como muertos.\"}','{\"text\": \"—¿Y ya está? —le pregunté.\\\\n—No —dijo ella—. Esto es solo donde va a pisar. Y Tula dice que de aquí no quedará nada: Zor se come lo que se le ofrece.\\\\n\\\\n(Continúa en el volumen tercero).\"}']}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas de la Brasa, III\",author:\"Tobías, aprendiz de herrero\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DE LA BRASA\\\\n\\\\nVolumen tercero:\\\\nLos que lloran en azul\"}','{\"text\": \"En las mesetas, a los muertos que se llevó Zor no se les reza: se les enciende un farol. Pero no uno cualquiera: un farol de fuego azul, el fuego frío que arde sobre la arena de las almas.\"}','{\"text\": \"Ese azul es el de la llama del Quemado. La gente dice que así los muertos no se pierden, porque siguen la luz que los mató hasta encontrar a quien los dejó a oscuras.\"}','{\"text\": \"El cementerio de la aldea estaba lleno de esos faroles. Maren pasó una tarde entera allí y, al anochecer, volvió con cuatro. Uno era el de su hermano.\"}','{\"text\": \"—¿Por qué cuatro? —le pregunté.\\\\n—Porque Zor se lleva las cosas por las esquinas. Mira cómo dejó mi casa: cuatro esquinas quemadas y el resto en pie, de pura casualidad.\"}','{\"text\": \"Colgó los cuatro faroles en las esquinas de la piedra negra, uno en cada una. Yo quise poner algo en los lados, aunque fuera una antorcha para ver mejor, y Tula me apartó la mano de un manotazo.\"}','{\"text\": \"—Los lados se quedan vacíos, muchacho. Las almas no se tocan entre ellas. Y el centro tampoco es tuyo: el centro es para quien lo despierte.\\\\n\\\\n(Continúa en el volumen cuarto).\"}']}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{title:\"Crónicas de la Brasa, IV\",author:\"Tobías, aprendiz de herrero\",generation:0,resolved:0b,pages:['{\"text\": \"CRÓNICAS DE LA BRASA\\\\n\\\\nVolumen cuarto:\\\\nLa calavera\"}','{\"text\": \"Tula contó lo último en voz baja. Cuando Zor juró lealtad al Anverso, hubo quienes juraron con él: guerreros de hueso y llama que lo seguían a todas partes.\"}','{\"text\": \"—El fuego nuevo los quemó también a ellos —dijo—. Se quedaron negros, y ahora vagan por las fortalezas del mundo de abajo con sus espadas de piedra. Son lo único que Zor todavía reconoce.\"}','{\"text\": \"Maren bajó otra vez. Tardó semanas en volver, y traía una mano vendada y una calavera negra, de esas que se les caen a los esqueletos oscuros muy de vez en cuando.\"}','{\"text\": \"Subimos a la meseta al amanecer. Con los cuatro faroles encendidos sobre la piedra negra, Maren dejó la calavera en el centro. Fue lo último que puso.\"}','{\"text\": \"La tierra tembló. La piedra, los faroles y la calavera se hundieron entre llamas azules y, bajo nuestros pies, algo larguísimo empezó a subir.\"}','{\"text\": \"Zor salió en columna y dio vueltas sobre nosotros. Luego se hundió en la tierra, y el polvo salió justo donde estábamos. Maren me empujó a un lado. Un instante después, Zor salió por allí mismo.\"}','{\"text\": \"Ya herido, se volvió más astuto: el polvo se paraba, como si fuera a salir, y luego se movía otra vez. Escupía bolas de fuego, y Maren le devolvió una de un espadazo. Le hizo más daño que cualquier tajo.\"}','{\"text\": \"En una de sus pasadas, Zor me atrapó entre los dientes y me subió al cielo. Si estoy vivo es porque Maren le golpeó hasta que me soltó, y caí muy cerca de ella.\"}','{\"text\": \"No diré cómo acabó. Solo que, desde aquel día, en la fragua de los Ferrán vuelve a hacer calor.\\\\n\\\\n— Fin de las Crónicas de la Brasa.\"}']}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

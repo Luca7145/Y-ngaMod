@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "grietas=0": {
+      "model": "yonga:block/huevo_bobodo"
+    },
+    "grietas=1": {
+      "model": "yonga:block/huevo_bobodo_roto"
+    },
+    "grietas=2": {
+      "model": "yonga:block/huevo_bobodo_roto"
+    }
+  }
+}

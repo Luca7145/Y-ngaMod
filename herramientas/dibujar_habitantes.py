@@ -4,8 +4,8 @@ mujeres (estilo "anime" pequeño: ojos grandes abajo, flequillo largo de mechone
 gruesas sobre cada ojo y nariz con luz y sombra en los hombres. Piel y telas con una textura suave. Se pueden retocar con
 cualquier editor de skins. Capas, una encima de otra:
 
-  piel_<sexo>_<tono>_<cara>.png  cuerpo con ropa interior y la cara                             6 tonos x 6 caras x 2
-  ojos_<sexo>_<color>.png        los ojos                                                       6 colores x 2
+  piel_<sexo>_<tono>_<cara>.png  cuerpo con ropa interior y la cara                             6 tonos x 16 caras x 2
+  ojos_<sexo>_<color>_<estilo>   los ojos (el estilo lo pone la cara: ESTILO_OJOS)              6 colores x 6 estilos x 2
   ropa/<epoca>_<sexo>_<n>.png    la ropa: 3 cortes x 4 colores por sexo (n = corte*4 + color)   + el bebé
   pelo_<sexo>_<estilo>.png       pelo y cejas en GRIS: el juego lo tiñe con el color de pelo    8 peinados x 2
   barba_<n>.png                  barba en gris, también teñida (solo hombres adultos)          5 barbas
@@ -138,7 +138,21 @@ INTERIOR = (234, 228, 210)
 LABIOS = (214, 110, 122)
 RUBOR = (240, 140, 140)
 PECAS = (170, 110, 76)
-CARAS = 6
+CARAS = 16
+BOCA = (120, 40, 50)          # boca abierta
+DIENTE = (246, 242, 236)
+LENGUA = (232, 112, 130)
+CARMIN = (196, 40, 60)
+# Ojos de cada cara (ver ojos()): 0 normales · 1 cerrados felices · 2 con brillo / grandes · 3 entornados · 4 guiño
+# · 5 sorpresa. El juego lo sabe por HabitanteRenderer.ESTILO_OJOS (tiene que coincidir).
+ESTILO_OJOS = {"mujer": [0, 0, 0, 0, 0, 0, 5, 1, 4, 2, 3, 0, 3, 1, 5, 0],
+               "hombre": [0, 0, 0, 0, 0, 0, 0, 1, 3, 5, 4, 0, 1, 0, 2, 3]}
+ESTILOS_OJOS = 6
+NOMBRES_CARAS = {
+    "mujer": ["normal", "rubor", "pecas", "lunar", "sonrisa", "mofletes", "sorprendida", "feliz", "guiño y lengua",
+              "ojos brillantes", "seria", "colmillo", "tímida", "serena", "pecas y sorpresa", "carmín"],
+    "hombre": ["normal", "cicatriz", "pecas", "lunar", "sonrisa", "mofletes", "sin boca", "risa", "ceño",
+               "sorprendido", "pícaro", "colmillo", "contento", "lengua", "ojos grandes", "triste"]}
 
 
 def piel(sexo, tono, variante):
@@ -205,6 +219,9 @@ def piel(sexo, tono, variante):
             cf(c, 2, 5, oscuro(base, 0.72))
             cf(c, 5, 5, oscuro(base, 0.72))
 
+    if variante >= 6:
+        caras_nuevas(c, mujer, base, variante)
+
     # ropa interior: calzón en caderas y muslos; las mujeres, camisola hasta debajo del pecho
     c.caja("cuerpo", INTERIOR, filas=(10, 12), fuerza=0.03)
     for pierna in PIERNAS:
@@ -214,6 +231,96 @@ def piel(sexo, tono, variante):
     return c
 
 
+def caras_nuevas(c, mujer, base, v):
+    """Caras 6-15 (los ojos de cada una, en ESTILO_OJOS). Mujeres: la boca va en la fila 7, bajo los ojos;
+    hombres: en la fila 6 (y la 7 para lo que cuelga: colmillo, lengua...)."""
+    rubor = mezclar(base, RUBOR, 0.45)
+    if mujer:
+        if v == 6:                                                   # sorprendida: boquita abierta
+            cf(c, 3, 7, BOCA)
+            cf(c, 4, 7, oscuro(BOCA, 0.8))
+        elif v == 7:                                                 # feliz: sonrisa y rubor
+            for col in (1, 6):
+                cf(c, col, 7, rubor)
+            cf(c, 3, 7, mezclar(base, LABIOS, 0.85))
+            cf(c, 4, 7, mezclar(base, LABIOS, 0.85))
+        elif v == 8:                                                 # guiño y la lengua fuera
+            cf(c, 3, 7, mezclar(base, LABIOS, 0.8))
+            cf(c, 4, 7, LENGUA)
+        elif v == 9:                                                 # ojos brillantes, sin boca, rubor suave
+            for col in (1, 6):
+                cf(c, col, 7, mezclar(base, RUBOR, 0.35))
+        elif v == 10:                                                # seria: una línea
+            cf(c, 3, 7, oscuro(base, 0.7))
+            cf(c, 4, 7, oscuro(base, 0.7))
+        elif v == 11:                                                # sonrisa con colmillo
+            cf(c, 2, 7, mezclar(base, LABIOS, 0.5))
+            cf(c, 3, 7, BOCA)
+            cf(c, 4, 7, DIENTE)
+            cf(c, 5, 7, mezclar(base, LABIOS, 0.5))
+        elif v == 12:                                                # tímida: muy colorada, sin boca
+            for col in (0, 1, 2, 5, 6, 7):
+                cf(c, col, 7, mezclar(base, RUBOR, 0.6 if col in (1, 6) else 0.4))
+        elif v == 13:                                                # serena: ojos cerrados, sin boca
+            for col in (1, 6):
+                cf(c, col, 7, mezclar(base, RUBOR, 0.25))
+        elif v == 14:                                                # pecas y sorpresa, sin boca
+            for col, fila in ((0, 7), (2, 7), (5, 7), (7, 7), (1, 3), (6, 3)):
+                cf(c, col, fila, mezclar(base, PECAS, 0.45))
+        elif v == 15:                                                # labios pintados
+            cf(c, 3, 7, CARMIN)
+            cf(c, 4, 7, oscuro(CARMIN, 0.8))
+    else:
+        boca_normal = [(2, 6), (3, 6), (4, 6), (5, 6)]
+        piel = lambda col, fila: cf(c, col, fila, base)
+        for col, fila in boca_normal:                                # se borra la boca de serie y se dibuja la suya
+            piel(col, fila)
+        # ojos cerrados (del color de la piel, más oscuro): los dos, o el derecho si es un guiño
+        cerrados = {7: (1, 2, 5, 6), 12: (1, 2, 5, 6), 10: (5, 6)}.get(v, ())
+        for col in cerrados:
+            cf(c, col, 4, oscuro(base, 0.62))
+        if v == 6:                                                   # sin boca (solo la nariz)
+            pass
+        elif v == 7:                                                 # risa: dientes
+            cf(c, 2, 6, oscuro(base, 0.6))
+            cf(c, 3, 6, DIENTE)
+            cf(c, 4, 6, DIENTE)
+            cf(c, 5, 6, oscuro(base, 0.6))
+            cf(c, 3, 7, BOCA)
+            cf(c, 4, 7, BOCA)
+        elif v == 8:                                                 # ceño: boca recta y apretada
+            for col in (2, 3, 4, 5):
+                cf(c, col, 6, oscuro(base, 0.62))
+        elif v == 9:                                                 # sorprendido: boca en "o"
+            for col, fila in ((3, 6), (4, 6), (3, 7), (4, 7)):
+                cf(c, col, fila, BOCA)
+        elif v == 10:                                                # pícaro: media sonrisa y guiño
+            cf(c, 3, 6, oscuro(base, 0.66))
+            cf(c, 4, 6, oscuro(base, 0.66))
+            cf(c, 5, 5, oscuro(base, 0.7))
+        elif v == 11:                                                # colmillo
+            cf(c, 2, 6, oscuro(base, 0.8))
+            cf(c, 3, 6, oscuro(base, 0.62))
+            cf(c, 4, 6, oscuro(base, 0.62))
+            cf(c, 5, 6, oscuro(base, 0.8))
+            cf(c, 4, 7, DIENTE)
+        elif v == 12:                                                # contento: sin boca, mofletes, ojos cerrados
+            for col in (0, 1, 6, 7):
+                cf(c, col, 5, mezclar(base, RUBOR, 0.3))
+        elif v == 13:                                                # la lengua fuera
+            cf(c, 3, 6, oscuro(base, 0.62))
+            cf(c, 4, 6, oscuro(base, 0.62))
+            cf(c, 4, 7, LENGUA)
+        elif v == 14:                                                # ojos grandes: boca pequeña
+            cf(c, 3, 6, oscuro(base, 0.7))
+            cf(c, 4, 6, oscuro(base, 0.7))
+        elif v == 15:                                                # triste: la boca hacia abajo
+            cf(c, 3, 6, oscuro(base, 0.64))
+            cf(c, 4, 6, oscuro(base, 0.64))
+            cf(c, 2, 7, oscuro(base, 0.72))
+            cf(c, 5, 7, oscuro(base, 0.72))
+
+
 # ================================================================= ojos
 
 OJOS = [(110, 72, 42), (70, 46, 30), (74, 120, 206), (84, 156, 96), (150, 118, 64), (110, 120, 140)]
@@ -221,27 +328,73 @@ BLANCO = (244, 244, 240)
 PESTANAS = (44, 30, 30)
 
 
-def ojos(sexo, color):
-    """Ojos grandes de 2x2 (blanco y tres tonos de iris) con pestañas encima en las mujeres; los hombres, de una
-    fila, con el iris oscuro."""
+def ojos(sexo, color, estilo=0):
+    """Ojos. Mujeres: grandes de 2x2 con pestañas encima; hombres: de una fila con el iris oscuro. Estilos:
+    0 normales · 1 cerrados felices · 2 con brillo (mujeres) / grandes (hombres) · 3 entornados · 4 guiño · 5 sorpresa."""
     c = Lienzo()
     iris = OJOS[color]
     claro = mezclar(iris, (255, 255, 255), 0.45)
     hondo = oscuro(iris, 0.55)
+    cerrado = (70, 46, 40)
     if sexo == "mujer":
-        # Pestañas en la fila 4; debajo, ojo de 2x2: la columna de fuera, blanca entera (la de arriba algo en
-        # sombra bajo la pestaña); la de dentro, el iris (oscuro arriba, más claro abajo)
-        for fuera, dentro in ((1, 2), (6, 5)):
-            cf(c, fuera, 4, PESTANAS)
-            cf(c, dentro, 4, PESTANAS)
-            cf(c, fuera, 5, oscuro(BLANCO, 0.9))
-            cf(c, fuera, 6, BLANCO)
-            cf(c, dentro, 5, hondo)
-            cf(c, dentro, 6, iris)
+        for lado, (fuera, dentro) in enumerate(((1, 2), (6, 5))):
+            e = estilo
+            if estilo == 4:
+                e = 0 if lado == 0 else 1                             # guiño: el derecho, cerrado
+            if e == 0:
+                cf(c, fuera, 4, PESTANAS)
+                cf(c, dentro, 4, PESTANAS)
+                cf(c, fuera, 5, oscuro(BLANCO, 0.9))
+                cf(c, fuera, 6, BLANCO)
+                cf(c, dentro, 5, hondo)
+                cf(c, dentro, 6, iris)
+            elif e == 1:                                              # ^ ^
+                ext = 0 if lado == 0 else 7
+                cf(c, ext, 6, PESTANAS)
+                cf(c, fuera, 5, PESTANAS)
+                cf(c, dentro, 6, PESTANAS)
+            elif e == 2:                                              # brillantes: todo iris con un destello
+                cf(c, fuera, 4, PESTANAS)
+                cf(c, dentro, 4, PESTANAS)
+                cf(c, fuera, 5, hondo)
+                cf(c, fuera, 6, iris)
+                cf(c, dentro, 5, (255, 255, 255))
+                cf(c, dentro, 6, claro)
+            elif e == 3:                                              # entornados: el párpado baja
+                cf(c, fuera, 5, PESTANAS)
+                cf(c, dentro, 5, PESTANAS)
+                cf(c, fuera, 6, oscuro(BLANCO, 0.92))
+                cf(c, dentro, 6, hondo)
+            elif e == 5:                                              # sorpresa: muy abiertos, pupila pequeña
+                cf(c, fuera, 4, PESTANAS)
+                cf(c, dentro, 4, PESTANAS)
+                cf(c, fuera, 5, BLANCO)
+                cf(c, fuera, 6, BLANCO)
+                cf(c, dentro, 5, hondo)
+                cf(c, dentro, 6, BLANCO)
     else:
-        for fuera, dentro in ((1, 2), (6, 5)):
-            cf(c, fuera, 4, BLANCO)
-            cf(c, dentro, 4, oscuro(iris, 0.75))
+        for lado, (fuera, dentro) in enumerate(((1, 2), (6, 5))):
+            e = estilo
+            if estilo == 4:
+                e = 0 if lado == 0 else 1
+            if e == 0:
+                cf(c, fuera, 4, BLANCO)
+                cf(c, dentro, 4, oscuro(iris, 0.75))
+            elif e == 1:                                              # cerrados: los dibuja la piel (del tono)
+                pass
+            elif e == 2:                                              # grandes: dos filas
+                cf(c, fuera, 4, BLANCO)
+                cf(c, dentro, 4, hondo)
+                cf(c, fuera, 5, oscuro(BLANCO, 0.92))
+                cf(c, dentro, 5, iris)
+            elif e == 3:                                              # entornados
+                cf(c, fuera, 4, oscuro(BLANCO, 0.78))
+                cf(c, dentro, 4, hondo)
+            elif e == 5:                                              # sorpresa: abiertos, pupila pequeña
+                cf(c, fuera, 4, BLANCO)
+                cf(c, dentro, 4, hondo)
+                cf(c, fuera, 5, BLANCO)
+                cf(c, dentro, 5, BLANCO)
     return c
 
 
@@ -761,7 +914,8 @@ def main():
             for variante in range(CARAS):
                 piel(sexo, tono, variante).guardar(os.path.join(raiz, f"piel_{sexo}_{tono}_{variante}.png"))
         for color in range(len(OJOS)):
-            ojos(sexo, color).guardar(os.path.join(raiz, f"ojos_{sexo}_{color}.png"))
+            for estilo in range(ESTILOS_OJOS):
+                ojos(sexo, color, estilo).guardar(os.path.join(raiz, f"ojos_{sexo}_{color}_{estilo}.png"))
     for e, m in hechas.items():
         for sexo in ("hombre", "mujer"):
             for n in range(20):

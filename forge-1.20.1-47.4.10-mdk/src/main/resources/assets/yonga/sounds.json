@@ -819,5 +819,58 @@
         "stream": true
       }
     ]
+  },
+  "pequemico_ambiente": {
+    "subtitle": "subtitles.yonga.pequemico_ambiente",
+    "sounds": [
+      {
+        "name": "yonga:criaturas/pequemico_ambiente_1"
+      },
+      {
+        "name": "yonga:criaturas/pequemico_ambiente_2"
+      },
+      {
+        "name": "yonga:criaturas/pequemico_ambiente_3"
+      },
+      {
+        "name": "yonga:criaturas/pequemico_ambiente_4"
+      }
+    ]
+  },
+  "pequemico_herido": {
+    "subtitle": "subtitles.yonga.pequemico_herido",
+    "sounds": [
+      {
+        "name": "yonga:criaturas/pequemico_herido_1"
+      },
+      {
+        "name": "yonga:criaturas/pequemico_herido_2"
+      }
+    ]
+  },
+  "pequemico_muerte": {
+    "subtitle": "subtitles.yonga.pequemico_muerte",
+    "sounds": [
+      {
+        "name": "yonga:criaturas/pequemico_muerte"
+      }
+    ]
+  },
+  "pequemico_paso": {
+    "subtitle": "subtitles.yonga.pequemico_paso",
+    "sounds": [
+      {
+        "name": "yonga:criaturas/pequemico_paso_1"
+      },
+      {
+        "name": "yonga:criaturas/pequemico_paso_2"
+      },
+      {
+        "name": "yonga:criaturas/pequemico_paso_3"
+      },
+      {
+        "name": "yonga:criaturas/pequemico_paso_4"
+      }
+    ]
   }
 }

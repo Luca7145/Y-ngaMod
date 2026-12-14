@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "yonga:cementerio_zor",
+      "weight": 3
+    },
+    {
+      "structure": "yonga:cripta_zor",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 12,
+    "salt": 30571243
+  }
+}

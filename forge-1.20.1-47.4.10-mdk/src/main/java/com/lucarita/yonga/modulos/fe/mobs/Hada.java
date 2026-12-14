@@ -25,7 +25,6 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
-import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.player.Player;
@@ -84,7 +83,7 @@ public class Hada extends PathfinderMob implements MobFe, FlyingAnimal {
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         // Temen al Astado, como los creepers a los gatos: si hay uno cerca, huyen volando
-        this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Astado.class, 12.0f, 1.3, 1.7));
+        this.goalSelector.addGoal(1, new HuirDelAstado(this));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, true) {
             @Override
             protected int getAttackInterval() {
@@ -97,6 +96,70 @@ public class Hada extends PathfinderMob implements MobFe, FlyingAnimal {
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::atacaA));
+    }
+
+    /**
+     * Huir del Astado, como los creepers de los gatos: con uno a menos de 16 bloques, deja de atacar y se aleja
+     * volando hacia arriba y lejos de él (el AvoidEntityGoal de Minecraft busca sitios en el suelo y a una
+     * criatura voladora a menudo no le encontraba ninguno, así que no huía).
+     */
+    private static class HuirDelAstado extends net.minecraft.world.entity.ai.goal.Goal {
+        private static final double DISTANCIA = 16.0, DEJA_DE_HUIR = 22.0;
+        private final Hada hada;
+        private Astado astado;
+
+        HuirDelAstado(Hada hada) {
+            this.hada = hada;
+            this.setFlags(java.util.EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        private Astado buscar(double distancia) {
+            java.util.List<Astado> cerca = hada.level().getEntitiesOfClass(Astado.class,
+                    hada.getBoundingBox().inflate(distancia), Entity::isAlive);
+            Astado mejor = null;
+            for (Astado a : cerca) {
+                if (mejor == null || a.distanceToSqr(hada) < mejor.distanceToSqr(hada)) mejor = a;
+            }
+            return mejor;
+        }
+
+        @Override
+        public boolean canUse() {
+            astado = buscar(DISTANCIA);
+            return astado != null;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return astado != null && astado.isAlive() && astado.distanceToSqr(hada) < DEJA_DE_HUIR * DEJA_DE_HUIR;
+        }
+
+        @Override
+        public void start() {
+            hada.setTarget(null);
+            hada.getNavigation().stop();
+        }
+
+        @Override
+        public void stop() {
+            astado = null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            hada.setTarget(null);
+            net.minecraft.world.phys.Vec3 lejos = hada.position().subtract(astado.position()).multiply(1, 0, 1);
+            if (lejos.lengthSqr() < 1.0E-4) lejos = new net.minecraft.world.phys.Vec3(1, 0, 0);
+            lejos = lejos.normalize().scale(8.0);
+            double alto = Math.min(hada.getY() + 3.0, astado.getY() + 10.0);
+            hada.getMoveControl().setWantedPosition(hada.getX() + lejos.x, alto, hada.getZ() + lejos.z, 1.8);
+            hada.getLookControl().setLookAt(hada.getX() + lejos.x, alto, hada.getZ() + lejos.z);
+        }
     }
 
     @Override

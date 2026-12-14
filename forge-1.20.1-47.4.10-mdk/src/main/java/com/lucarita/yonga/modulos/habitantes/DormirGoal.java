@@ -25,7 +25,7 @@ public class DormirGoal extends Goal {
     private boolean toca() {
         return !habitante.esGuardia() && habitante.cama() != null && habitante.enemigo() == null
                 && habitante.seguido() == null && habitante.interlocutor() == null && habitante.cliente() == null
-                && (Rutina.noche(habitante.level()) || Rutina.vueltaACasa(habitante.level()));
+                && Rutina.noche(habitante.level());
     }
 
     @Override
@@ -68,10 +68,12 @@ public class DormirGoal extends Goal {
             }
             return;
         }
-        // Solo se acuesta de noche (al volver a casa, espera junto a la cama)
-        if (Rutina.noche(habitante.level()) && habitante.level().getBlockState(cama).getBlock() instanceof BedBlock
+        if (habitante.level().getBlockState(cama).getBlock() instanceof BedBlock
                 && !habitante.level().getBlockState(cama).getValue(BedBlock.OCCUPIED)) {
             habitante.getNavigation().stop();
+            if (habitante.level() instanceof net.minecraft.server.level.ServerLevel nivel) {
+                Luces.apagar(nivel, cama);                // apaga las luces de casa al acostarse
+            }
             habitante.startSleeping(cama);
         }
     }

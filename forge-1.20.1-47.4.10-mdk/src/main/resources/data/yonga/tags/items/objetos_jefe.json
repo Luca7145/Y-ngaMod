@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "yonga:pluma_celestial",
+      "required": false
+    },
+    {
+      "id": "yonga:corazon_brasas",
+      "required": false
+    },
+    {
+      "id": "yonga:sello_oro",
+      "required": false
+    },
+    {
+      "id": "yonga:perla_negra",
+      "required": false
+    }
+  ]
+}

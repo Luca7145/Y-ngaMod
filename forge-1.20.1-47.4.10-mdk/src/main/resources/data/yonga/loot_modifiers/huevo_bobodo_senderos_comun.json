@@ -1,0 +1,10 @@
+{
+  "type": "yonga:huevo_bobodo",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:archaeology/trail_ruins_common"
+    }
+  ],
+  "probabilidad": 0.02
+}

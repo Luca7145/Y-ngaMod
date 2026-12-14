@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "yonga:cementerio_pez",
+      "weight": 3
+    },
+    {
+      "structure": "yonga:cripta_pez",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 12,
+    "salt": 20481937
+  }
+}

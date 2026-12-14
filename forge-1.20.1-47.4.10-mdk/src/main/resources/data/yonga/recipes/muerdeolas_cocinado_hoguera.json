@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "yonga:muerdeolas_crudo"
+  },
+  "result": "yonga:muerdeolas_cocinado",
+  "experience": 0.35,
+  "cookingtime": 600
+}

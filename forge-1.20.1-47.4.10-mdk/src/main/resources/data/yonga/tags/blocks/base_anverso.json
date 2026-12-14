@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "yonga:bloque_lucarita",
+    {
+      "id": "yonga:lucarita_pulida",
+      "required": false
+    },
+    {
+      "id": "yonga:ladrillos_lucarita",
+      "required": false
+    }
+  ]
+}
